@@ -883,6 +883,7 @@
                 'address-placeholder': 'ادخل عنوانك',
                 'notes-placeholder': 'اكتب ملاحظاتك هنا...',
                 'alert-no-items': 'يرجى اختيار صنف واحد على الأقل.',
+                'alert-minimum-order': 'الحد الأدنى للطلب هو 180 ليرة. يرجى إضافة المزيد من الأصناف.',
                 'alert-large-order': 'لديك أكثر من 20 قطعة. هل تريد المتابعة؟',
                 'alert-whatsapp-success': 'تم فتح واتساب لإرسال الطلب!',
                 'alert-cart-cleared': 'تم مسح السلة بنجاح!',
@@ -947,6 +948,7 @@
                 'address-placeholder': 'Enter your address',
                 'notes-placeholder': 'Write your notes here...',
                 'alert-no-items': 'Please select at least one item.',
+                'alert-minimum-order': 'Minimum order value is 180 Lira. Please add more items.',
                 'alert-large-order': 'You have more than 20 items. Do you want to proceed?',
                 'alert-whatsapp-success': 'WhatsApp has been opened to send the order!',
                 'alert-cart-cleared': 'Cart cleared successfully!',
@@ -1354,14 +1356,41 @@
 
         function validateOrder() {
             let totalItems = Object.values(order).reduce((sum, qty) => sum + qty, 0);
+            let totalPrice = 0;
+            
+            // Calculate total price
+            for (const item in order) {
+                if (order[item] > 0) {
+                    const menuItem = document.querySelector(`.menu-item[data-key="${item}"]`);
+                    const basePrice = parseInt(menuItem.getAttribute('data-price')) || 0;
+                    totalPrice += order[item] * basePrice;
+                }
+            }
+
+            // Add extras price
             for (const item in extrasQuantities) {
-                for (const extraKey in extrasQuantities[item]) {
-                    totalItems += extrasQuantities[item][extraKey];
+                const extrasDiv = document.getElementById(`extras-${item}`);
+                if (extrasDiv) {
+                    for (const extraKey in extrasQuantities[item]) {
+                        const extraQuantity = extrasQuantities[item][extraKey];
+                        if (extraQuantity > 0) {
+                            const extraElement = extrasDiv.querySelector(`[id$="${extraKey}-count"]`).closest('.extra-item');
+                            const extraPrice = parseInt(extraElement.querySelector('.extra-price').getAttribute('data-price')) || 0;
+                            totalPrice += extraPrice * extraQuantity;
+                            totalItems += extraQuantity;
+                        }
+                    }
                 }
             }
 
             if (totalItems === 0) {
                 showAlert(translations[currentLang]['alert-no-items'], 'error');
+                return false;
+            }
+
+            // Check minimum order value (180 Lira)
+            if (totalPrice < 180) {
+                showAlert(translations[currentLang]['alert-minimum-order'], 'error');
                 return false;
             }
 
