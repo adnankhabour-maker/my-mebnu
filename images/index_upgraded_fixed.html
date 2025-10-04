@@ -576,10 +576,10 @@
 </a>
 </div>
 </div><div style="margin-bottom: 20px; text-align: center;"><input id="search-box" placeholder="ابحث عن البيتزا..." style="width: 90%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem;" type="text"/></div>
-<div class="menu-item" data-key="napolitana-margherita" data-price="185">
+<div class="menu-item" data-key="napolitana-margherita" data-price="170">
 <img alt="نابوليتانا مارغريتا" src="images/pizza-margherita-600x369.png"/>
 <div class="name-title" data-lang-key="item-margherita-name">نابوليتانا مارغريتا</div>
-<div class="price">185 ليرة</div>
+<div class="price">170 ليرة</div>
 <div class="quantity-controls">
 <button aria-label="تقليل الكمية" onclick="decrease('napolitana-margherita')">-</button>
 <div class="quantity-count" id="napolitana-margherita-count">0</div>
@@ -617,16 +617,16 @@
 </div>
 </div>
 </div>
-<div class="menu-item" data-key="napolitana-pesto" data-price="185">
+<div class="menu-item" data-key="napolitana-shawarma" data-price="180">
 <img alt="نابوليتانا شاورما" src="images/pizza-pesto.png"/>
-<div class="name-title" data-lang-key="item-pesto-name">نابوليتانا شاورما</div>
-<div class="price">185 ليرة</div>
+<div class="name-title" data-lang-key="item-shawarma-name">نابوليتانا شاورما</div>
+<div class="price">180 ليرة</div>
 <div class="quantity-controls">
-<button aria-label="تقليل الكمية" onclick="decrease('napolitana-pesto')">-</button>
-<div class="quantity-count" id="napolitana-pesto-count">0</div>
-<button aria-label="زيادة الكمية" onclick="increase('napolitana-pesto')">+</button>
+<button aria-label="تقليل الكمية" onclick="decrease('napolitana-shawarma')">-</button>
+<div class="quantity-count" id="napolitana-shawarma-count">0</div>
+<button aria-label="زيادة الكمية" onclick="increase('napolitana-shawarma')">+</button>
 </div>
-<div class="extras-container" id="extras-napolitana-pesto">
+<div class="extras-container" id="extras-napolitana-shawarma">
 <div class="extras-title" data-lang-key="extras-title">الإضافات</div>
 <div class="extra-item">
 <div class="extra-content">
@@ -637,9 +637,9 @@
 <span class="extra-price" data-price="30">30 ليرة</span>
 </div>
 <div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-pesto', 'cola-330')">-</button>
-<span class="extra-quantity-count" id="napolitana-pesto-cola-330-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-pesto', 'cola-330')">+</button>
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-shawarma', 'cola-330')">-</button>
+<span class="extra-quantity-count" id="napolitana-shawarma-cola-330-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-shawarma', 'cola-330')">+</button>
 </div>
 </div>
 <div class="extra-item">
@@ -651,9 +651,9 @@
 <span class="extra-price" data-price="45">45 ليرة</span>
 </div>
 <div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-pesto', 'cola-1l')">-</button>
-<span class="extra-quantity-count" id="napolitana-pesto-cola-1l-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-pesto', 'cola-1l')">+</button>
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-shawarma', 'cola-1l')">-</button>
+<span class="extra-quantity-count" id="napolitana-shawarma-cola-1l-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-shawarma', 'cola-1l')">+</button>
 </div>
 </div>
 <div class="extra-item">
@@ -665,9 +665,9 @@
 <span class="extra-price" data-price="10">10 ليرة</span>
 </div>
 <div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-pesto', 'mushroom')">-</button>
-<span class="extra-quantity-count" id="napolitana-p
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-pesto', 'mushroom')">+</button>
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-shawarma', 'mushroom')">-</button>
+<span class="extra-quantity-count" id="napolitana-shawarma-mushroom-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-shawarma', 'mushroom')">+</button>
 </div>
 </div>
 </div>
@@ -864,7 +864,7 @@
 <script>
         const order = {
             'napolitana-margherita': 0,
-            'napolitana-pesto': 0,
+            'napolitana-shawarma': 0,
             'focaccia': 0,
             'new-york-pizza': 0,
         };
@@ -873,7 +873,7 @@
                 'cola-330': 0,
                 'cola-1l': 0
             },
-            'napolitana-pesto': {
+            'napolitana-shawarma': {
                 'cola-330': 0,
                 'cola-1l': 0,
                 'mushroom': 0
@@ -905,7 +905,7 @@
         const translations = {
             'ar': {
                 'item-margherita-name': 'نابوليتانا مارغريتا',
-                'item-pesto-name': 'نابوليتانا شاورما',
+                'item-shawarma-name': 'نابوليتانا شاورما',
                 'item-focaccia-name': 'فوكاتشا',
                 'item-new-york-name': 'نيويورك بيتزا',
                 'extras-title': 'الإضافات',
@@ -969,7 +969,7 @@
             },
             'en': {
                 'item-margherita-name': 'Napolitana Margherita',
-                'item-pesto-name': 'Napolitana Pesto',
+                'item-shawarma-name': 'Napolitana Shawarma',
                 'item-focaccia-name': 'Focaccia',
                 'item-new-york-name': 'New York Pizza',
                 'extras-title': 'Extras',
@@ -1204,7 +1204,7 @@
             let pizzaCount = 0;
             let discountAmount = 0;
 
-            const pizzaItems = ['napolitana-margherita', 'napolitana-pesto', 'focaccia'];
+            const pizzaItems = ['napolitana-margherita', 'napolitana-shawarma', 'focaccia'];
             pizzaItems.forEach(item => {
                 pizzaCount += order[item] || 0;
             });
@@ -1293,7 +1293,7 @@
             let hasOrder = false;
             let subtotal = 0;
             let pizzaCount = 0;
-            const pizzaItems = ['napolitana-margherita', 'napolitana-pesto', 'focaccia'];
+            const pizzaItems = ['napolitana-margherita', 'napolitana-shawarma', 'focaccia'];
             
             pizzaItems.forEach(item => {
                 pizzaCount += order[item] || 0;
@@ -1509,7 +1509,7 @@
             let total = 0;
             let hasOrder = false;
 
-            const pizzaItems = ['napolitana-margherita', 'napolitana-pesto', 'focaccia'];
+            const pizzaItems = ['napolitana-margherita', 'napolitana-shawarma', 'focaccia'];
             let pizzaCount = 0;
             pizzaItems.forEach(item => {
                 pizzaCount += order[item] || 0;
