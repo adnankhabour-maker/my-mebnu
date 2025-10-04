@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>بيتزاريا - القائمة</title>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: #121212;
+            color: #fff;
+            padding-bottom: 90px;
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 10px 15px 40px;
+        }
+        /* Language toggle */
+        .language-switcher {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 100;
+        }
+        .language-switcher button {
+            background: none;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .language-switcher button:hover {
+            background-color: #fff;
+            color: #121212;
+        }
+        .background-top {
+            width: 100%;
+            height: 180px;
+            background: url('images/background.png') no-repeat center top;
+            background-size: cover;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        /* Social Icon */
+        .social-icons {
+             position: absolute;
+  top: 0;
+  left: 0;
+        }
+        .social-icons a img {
+            width: 45px;
+            height: 45px;
+            border-radius: 30%;
+            background-color: rgba(255, 255, 255, 0);
+            padding: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0);
+            transition: transform 0.2s ease;
+        }
+        .social-icons a img:hover {
+            transform: scale(1.1);
+        }
+        /* Fixed Actions Container */
+        .fixed-actions-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 15px;
+            background-color: #121212;
+            border-top: 1px solid #333;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        /* Smart Cart */
+        .cart-container {
+            flex-grow: 1;
+            background: #25D366;
+            border-radius: 25px;
+            padding: 15px 25px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            display: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .cart-container:hover {
+            background: #1ebe57;
+            transform: scale(1.05);
+        }
+        .cart-container.visible {
+            display: block;
+        }
+        .cart-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: white;
+            font-weight: 700;
+        }
+        .cart-count {
+            background: white;
+            color: #25D366;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        .cart-total {
+            font-size: 1.1rem;
+        }
+        /* Discount Animation */
+        .pulse-discount {
+            font-weight: 900;
+            animation: pulse 1s infinite alternate;
+        }
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.05);
+            }
+        }
+        /* Menu Item Card */
+        .menu-item {
+            background: #222;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        .menu-item img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        .name-title {
+            margin: 12px 0 8px;
+            font-weight: 700;
+            font-size: 1.6rem;
+        }
+        .price {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #f5c518;
+            margin-bottom: 15px;
+        }
+        /* Quantity Controls */
+        .quantity-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 10px;
+        }
+        .quantity-controls button {
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            background-color: #444;
+            color: white;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.3s;
+        }
+        .quantity-controls button:hover {
+            background-color: #777;
+        }
+        .quantity-controls button:disabled {
+            background-color: #333;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        .quantity-count {
+            font-size: 1.4rem;
+            width: 50px;
+            text-align: center;
+            user-select: none;
+            transition: color 0.3s ease; /* Added transition for the animation */
+        }
+        /* Quantity flash animation */
+        @keyframes quantityFlash {
+            0% { color: #f5c518; } /* Flash color */
+            100% { color: #fff; }
+        }
+        .quantity-flash {
+            animation: quantityFlash 0.4s ease;
+        }
+        /* Extras Section */
+        .extras-container {
+            margin-top: 10px;
+            background-color: #1a1a1a;
+            padding: 10px 15px;
+            border-radius: 12px;
+            display: none;
+            text-align: right;
+        }
+        .extras-container.visible {
+            display: block;
+        }
+        .extras-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: #ddd;
+        }
+        .extra-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            color: #ccc;
+            padding: 5px 0;
+        }
+        .extra-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-grow: 1;
+        }
+        .extra-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .extra-price {
+            color: #f5c518;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+        .extra-item img {
+            width: 25px;
+            height: 25px;
+            margin-right: 8px;
+            border-radius: 5px;
+            object-fit: fill;
+        }
+        .extra-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .extra-controls button {
+            width: 30px;
+            height: 30px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            background-color: #444;
+            color: white;
+            cursor: pointer;
+            user-select: none;
+        }
+        .extra-controls button:hover {
+            background-color: #777;
+        }
+        .extra-controls button:disabled {
+            background-color: #333;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        .extra-quantity-count {
+            width: 25px;
+            text-align: center;
+            font-size: 1.1rem;
+            user-select: none;
+            transition: color 0.3s ease; /* Added transition for the animation */
+        }
+        /* Order Summary Styles */
+        .order-summary-container {
+            background: #222;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            padding: 15px;
+            display: none;
+        }
+        .order-summary-container.visible {
+            display: block;
+        }
+        .order-summary-title {
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #f5c518;
+        }
+        .order-summary-content {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 5px;
+            border-radius: 8px;
+            background-color: #1a1a1a;
+        }
+        .summary-item {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-bottom: 1px solid #333;
+        }
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        .summary-item-title {
+            font-weight: 700;
+            color: #fff;
+        }
+        .summary-item-price {
+            font-size: 0.9rem;
+            color: #ddd;
+            margin-right: 15px;
+        }
+        .summary-extras {
+            margin-right: 20px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        .summary-extras span {
+            display: block;
+        }
+        .summary-total {
+            text-align: center;
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: #25D366;
+            margin-top: 15px;
+        }
+        .summary-discounts {
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #ff6b6b;
+        }
+        /* Order Form */
+        .order-form {
+            background: #222;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ddd;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            box-sizing: border-box;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #f5c518;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .radio-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .radio-group input[type="radio"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #555;
+            border-radius: 50%;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .radio-group input[type="radio"]:checked {
+            border-color: #25D366;
+            background-color: #25D366;
+        }
+        /* Submit Button */
+        .btn {
+            flex-grow: 1;
+            background-color: #25D366;
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            padding: 15px;
+            border-radius: 12px;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #1ebe57;
+        }
+        .btn:disabled {
+            background-color: #666;
+            cursor: not-allowed;
+        }
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* Alert styles */
+        .alert {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff4444;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            z-index: 2000;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(255, 68, 68, 0.3);
+            display: none;
+        }
+        .alert.success {
+            background: #25D366;
+        }
+        .alert.visible {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        .map-link-container {
+            margin-top: 15px;
+            text-align: center;
+        }
+        .map-link-container a {
+            display: inline-block;
+            background-color: #f5c518;
+            color: #121212;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .map-link-container a:hover {
+            background-color: #e0b400;
+        }
+        @media (max-width: 480px) {
+            .name-title {
+                font-size: 1.3rem;
+            }
+            .price {
+                font-size: 1.1rem;
+            }
+            .quantity-controls button {
+                width: 36px;
+                height: 36px;
+                font-size: 1.3rem;
+            }
+            .quantity-count {
+                font-size: 1.2rem;
+                width: 40px;
+            }
+            .cart-container {
+                padding: 12px 20px;
+            }
+            .cart-total {
+                font-size: 1rem;
+            }
+            .radio-group {
+                justify-content: center;
+            }
+        }
+    
+    /* Responsive product list */
+    @media (max-width: 600px) {
+        .menu-item {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            text-align: left;
+        }
+        .menu-item img {
+            width: 40%;
+            border-radius: 12px;
+        }
+        .name-title, .price {
+            text-align: left;
+        }
+        .quantity-controls {
+            justify-content: flex-start;
+        }
+    }
+    /* Small image in order summary */
+    .summary-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .summary-item img {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="language-switcher">
+<button id="lang-toggle" onclick="toggleLanguage()">EN</button>
+</div>
+<div class="background-top">
+<div class="social-icons">
+<a aria-label="حسابنا على انستغرام" href="https://www.instagram.com/pizzaria.kbu/" target="_blank">
+<img alt="أيقونة انستغرام" src="images/instagram.png"/>
+</a>
+</div>
+</div><div style="margin-bottom: 20px; text-align: center;"><input id="search-box" placeholder="ابحث عن البيتزا..." style="width: 90%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem;" type="text"/></div>
+<div class="menu-item" data-key="napolitana-margherita" data-price="185">
+<img alt="نابوليتانا مارغريتا" src="images/pizza-margherita-600x369.png"/>
+<div class="name-title" data-lang-key="item-margherita-name">نابوليتانا مارغريتا</div>
+<div class="price">185 ليرة</div>
+<div class="quantity-controls">
+<button aria-label="تقليل الكمية" onclick="decrease('napolitana-margherita')">-</button>
+<div class="quantity-count" id="napolitana-margherita-count">0</div>
+<button aria-label="زيادة الكمية" onclick="increase('napolitana-margherita')">+</button>
+</div>
+<div class="extras-container" id="extras-napolitana-margherita">
+<div class="extras-title" data-lang-key="extras-title">الإضافات</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-cola-330">
+                            كولا 330مل
+                            <img alt="كولا 330مل" src="images/cola_330ml.png">
+</img></div>
+<span class="extra-price" data-price="30">30 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-margherita', 'cola-330')">-</button>
+<span class="extra-quantity-count" id="napolitana-margherita-cola-330-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-margherita', 'cola-330')">+</button>
+</div>
+</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-cola-1l">
+                            كولا 1 لتر
+                            <img alt="كولا 1 لتر" src="images/kola_1l.png"/>
+</div>
+<span class="extra-price" data-price="45">45 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-margherita', 'cola-1l')">-</button>
+<span class="extra-quantity-count" id="napolitana-margherita-cola-1l-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-margherita', 'cola-1l')">+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="menu-item" data-key="napolitana-pesto" data-price="185">
+<img alt="نابوليتانا شاورما" src="images/pizza-pesto.png"/>
+<div class="name-title" data-lang-key="item-pesto-name">نابوليتانا شاورما</div>
+<div class="price">185 ليرة</div>
+<div class="quantity-controls">
+<button aria-label="تقليل الكمية" onclick="decrease('napolitana-pesto')">-</button>
+<div class="quantity-count" id="napolitana-pesto-count">0</div>
+<button aria-label="زيادة الكمية" onclick="increase('napolitana-pesto')">+</button>
+</div>
+<div class="extras-container" id="extras-napolitana-pesto">
+<div class="extras-title" data-lang-key="extras-title">الإضافات</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-cola-330">
+                            كولا 330مل
+                            <img alt="كولا 330مل" src="images/cola_330ml.png"/>
+</div>
+<span class="extra-price" data-price="30">30 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-pesto', 'cola-330')">-</button>
+<span class="extra-quantity-count" id="napolitana-pesto-cola-330-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-pesto', 'cola-330')">+</button>
+</div>
+</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-cola-1l">
+                            كولا 1 لتر
+                            <img alt="كولا 1 لتر" src="images/kola_1l.png"/>
+</div>
+<span class="extra-price" data-price="45">45 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-pesto', 'cola-1l')">-</button>
+<span class="extra-quantity-count" id="napolitana-pesto-cola-1l-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-pesto', 'cola-1l')">+</button>
+</div>
+</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-mushroom">
+                            فطر
+                            <img alt="فطر" src="images/mushroom.webp"/>
+</div>
+<span class="extra-price" data-price="10">10 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-pesto', 'mushroom')">-</button>
+<span class="extra-quantity-count" id="napolitana-p
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-pesto', 'mushroom')">+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="menu-item" data-key="focaccia" data-price="150">
+<img alt="فوكاتشا" src="images/Focaccia.png"/>
+<div class="name-title" data-lang-key="item-focaccia-name">فوكاتشا</div>
+<div class="price">150 ليرة</div>
+<div class="quantity-controls">
+<button aria-label="تقليل الكمية" onclick="decrease('focaccia')">-</button>
+<div class="quantity-count" id="focaccia-count">0</div>
+<button aria-label="زيادة الكمية" onclick="increase('focaccia')">+</button>
+</div>
+<div class="extras-container" id="extras-focaccia">
+<div class="extras-title" data-lang-key="extras-title">الإضافات</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-cola-330">
+                            كولا 330مل
+                            <img alt="كولا 330مل" src="images/cola_330ml.png"/>
+</div>
+<span class="extra-price" data-price="30">30 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('focaccia', 'cola-330')">-</button>
+<span class="extra-quantity-count" id="focaccia-cola-330-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('focaccia', 'cola-330')">+</button>
+</div>
+</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-cola-1l">
+                            كولا 1 لتر
+                            <img alt="كولا 1 لتر" src="images/kola_1l.png"/>
+</div>
+<span class="extra-price" data-price="45">45 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('focaccia', 'cola-1l')">-</button>
+<span class="extra-quantity-count" id="focaccia-cola-1l-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('focaccia', 'cola-1l')">+</button>
+</div>
+</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-cheese">
+                            جبنة إضافية
+                            <img alt="جبنة إضافية" src="images/جبنة.jpeg"/>
+</div>
+<span class="extra-price" data-price="20">20 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('focaccia', 'extra-cheese')">-</button>
+<span class="extra-quantity-count" id="focaccia-extra-cheese-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('focaccia', 'extra-cheese')">+</button>
+</div>
+</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-olives">
+                            زيتون
+                            <img alt="زيتون" src="images/زيتون.jpg"/>
+</div>
+<span class="extra-price" data-price="10">10 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('focaccia', 'olives')">-</button>
+<span class="extra-quantity-count" id="focaccia-olives-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('focaccia', 'olives')">+</button>
+</div>
+</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-sauce">
+                            صوص
+                            <img alt="صوص" src="images/صوص.jpg"/>
+</div>
+<span class="extra-price" data-price="10">10 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('focaccia', 'sauce')">-</button>
+<span class="extra-quantity-count" id="focaccia-sauce-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('focaccia', 'sauce')">+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="menu-item" data-key="new-york-pizza" data-price="200">
+<img alt="نيويورك بيتزا" src="images/New-York-Style-Pizza-.jpg"/>
+<div class="name-title" data-lang-key="item-new-york-name">نيويورك بيتزا</div>
+<div class="price">200 ليرة</div>
+<div class="quantity-controls">
+<button aria-label="تقليل الكمية" onclick="decrease('new-york-pizza')">-</button>
+<div class="quantity-count" id="new-york-pizza-count">0</div>
+<button aria-label="زيادة الكمية" onclick="increase('new-york-pizza')">+</button>
+</div>
+<div class="extras-container" id="extras-new-york-pizza">
+<div class="extras-title" data-lang-key="extras-title">الإضافات</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-cola-330">
+                    كولا 330مل
+                    <img alt="كولا 330مل" src="images/cola_330ml.png"/>
+</div>
+<span class="extra-price" data-price="30">30 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('new-york-pizza', 'cola-330')">-</button>
+<span class="extra-quantity-count" id="new-york-pizza-cola-330-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('new-york-pizza', 'cola-330')">+</button>
+</div>
+</div>
+<div class="extra-item">
+<div class="extra-content">
+<div class="extra-info" data-lang-key="extra-cola-1l">
+                    كولا 1 لتر
+                    <img alt="كولا 1 لتر" src="images/kola_1l.png"/>
+</div>
+<span class="extra-price" data-price="45">45 ليرة</span>
+</div>
+<div class="extra-controls">
+<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('new-york-pizza', 'cola-1l')">-</button>
+<span class="extra-quantity-count" id="new-york-pizza-cola-1l-count">0</span>
+<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('new-york-pizza', 'cola-1l')">+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="order-summary-container" id="order-summary">
+<div class="order-summary-title" data-lang-key="order-summary-title">ملخص الطلب</div>
+<div class="order-summary-content" id="order-summary-content">
+</div>
+<div class="summary-discounts" id="summary-discounts"></div>
+<div class="summary-total" id="summary-total"></div>
+</div>
+<div class="order-form">
+<div class="form-group radio-group">
+<label>
+<input checked="" name="order-type" onchange="toggleOrderFields(); updateOrderSummary();" type="radio" value="pickup"/>
+<span data-lang-key="pickup-label">استلام من المطعم</span>
+</label>
+<label>
+<input name="order-type" onchange="toggleOrderFields(); updateOrderSummary();" type="radio" value="delivery"/>
+<span data-lang-key="delivery-label">التوصيل للمنزل</span>
+</label>
+</div>
+<div class="form-group">
+<label data-lang-key="name-label" for="customer-name">الاسم</label>
+<input id="customer-name" placeholder="ادخل اسمك الكامل" type="text"/>
+</div>
+<div class="form-group">
+<label data-lang-key="phone-label" for="customer-phone">رقم الهاتف</label>
+<input id="customer-phone" placeholder="ادخل رقم هاتفك" type="tel"/>
+</div>
+<div class="form-group" id="address-group" style="display: none;">
+<label data-lang-key="address-label" for="customer-address">العنوان</label>
+<input id="customer-address" placeholder="ادخل عنوانك" type="text"/>
+</div>
+<div class="form-group" id="pickup-time-group">
+<label data-lang-key="pickup-time-label" for="pickup-time">وقت الاستلام</label>
+<select id="pickup-time">
+<option data-lang-key="select-time-placeholder" value="">اختر وقتاً</option>
+<option value="18:00">18:00 (06:00 PM)</option>
+<option value="18:30">18:30 (06:30 PM)</option>
+<option value="19:00">19:00 (07:00 PM)</option>
+<option value="19:30">19:30 (07:30 PM)</option>
+<option value="20:00">20:00 (08:00 PM)</option>
+<option value="20:30">20:30 (08:30 PM)</option>
+<option value="21:00">21:00 (09:00 PM)</option>
+<option value="21:30">21:30 (09:30 PM)</option>
+</select>
+</div>
+<div class="form-group">
+<label data-lang-key="notes-label" for="customer-notes">ملاحظات / تقييم</label>
+<textarea id="customer-notes" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+</div>
+<div class="map-link-container" id="map-link-container">
+<a data-lang-key="map-link-text" href="https://www.google.com/maps?q=41.2140573,32.6633841" target="_blank">
+                    افتح الموقع على الخريطة
+                </a>
+</div>
+</div>
+</div>
+<div class="fixed-actions-container">
+<div class="cart-container" id="cart" onclick="sendOrder()">
+<div class="cart-info">
+<div class="cart-count" id="cart-count">0</div>
+<div class="cart-total" id="cart-total">0 ليرة</div>
+</div>
+</div>
+<button class="btn" data-lang-key="send-order-btn" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+</div>
+<div class="alert" id="alert"></div>
+<script>
+        const order = {
+            'napolitana-margherita': 0,
+            'napolitana-pesto': 0,
+            'focaccia': 0,
+            'new-york-pizza': 0,
+        };
+        const extrasQuantities = {
+            'napolitana-margherita': {
+                'cola-330': 0,
+                'cola-1l': 0
+            },
+            'napolitana-pesto': {
+                'cola-330': 0,
+                'cola-1l': 0,
+                'mushroom': 0
+            },
+            'focaccia': {
+                'cola-330': 0,
+                'cola-1l': 0,
+                'extra-cheese': 0,
+                'olives': 0,
+                'sauce': 0
+            },
+            'new-york-pizza': { 
+                'cola-330': 0, 
+                'cola-1l': 0 
+            }
+        };
+        // Extra item limits
+        const extraLimits = {
+            'cola-330': 2,
+            'cola-1l': 1,
+            'mushroom': 2,
+            'extra-cheese': 1,
+            'olives': 1,
+            'sauce': 1
+        };
+        const DELIVERY_FEE = 30;
+        const PIZZA_DISCOUNT_2 = 40;
+        const PIZZA_DISCOUNT_3 = 60;
+        const translations = {
+            'ar': {
+                'item-margherita-name': 'نابوليتانا مارغريتا',
+                'item-pesto-name': 'نابوليتانا شاورما',
+                'item-focaccia-name': 'فوكاتشا',
+                'item-new-york-name': 'نيويورك بيتزا',
+                'extras-title': 'الإضافات',
+                'extra-cola-330': 'كولا 330مل',
+                'extra-cola-1l': 'كولا 1 لتر',
+                'extra-mushroom': 'فطر',
+                'extra-cheese': 'جبنة إضافية',
+                'extra-olives': 'زيتون',
+                'extra-sauce': 'صوص',
+                'send-order-btn': 'إرسال الطلب عبر واتساب',
+                'pickup-label': 'استلام من المطعم',
+                'delivery-label': 'التوصيل للمنزل',
+                'name-label': 'الاسم',
+                'phone-label': 'رقم الهاتف',
+                'address-label': 'العنوان',
+                'notes-label': 'ملاحظات / تقييم',
+                'pickup-time-label': 'وقت الاستلام',
+                'select-time-placeholder': 'اختر وقتاً',
+                'name-placeholder': 'ادخل اسمك',
+                'phone-placeholder': 'ادخل رقم هاتفك',
+                'address-placeholder': 'ادخل عنوانك',
+                'notes-placeholder': 'اكتب ملاحظاتك هنا...',
+                'alert-no-items': 'يرجى اختيار صنف واحد على الأقل.',
+                'alert-large-order': 'لديك أكثر من 20 قطعة. هل تريد المتابعة؟',
+                'alert-whatsapp-success': 'تم فتح واتساب لإرسال الطلب!',
+                'alert-cart-cleared': 'تم مسح السلة بنجاح!',
+                'alert-form-incomplete': 'يرجى ملء جميع الحقول المطلوبة (الاسم ورقم الهاتف).',
+                'alert-address-incomplete': 'يرجى إدخال العنوان للتوصيل.',
+                'alert-time-incomplete': 'يرجى اختيار وقت الاستلام.',
+                'alert-clear-cart-confirm': 'هل تريد مسح السلة بعد إرسال الطلب؟',
+                'wa-message-title': '🍕 *طلب جديد من بيتزاريا*',
+                'wa-message-order-type': '*نوع الطلب:* ',
+                'wa-message-pickup': 'استلام من المطعم',
+                'wa-message-delivery': 'توصيل للمنزل',
+                'wa-message-name': '*الاسم:* ',
+                'wa-message-phone': '*رقم الهاتف:* ',
+                'wa-message-address': '*العنوان:* ',
+                'wa-message-pickup-time': '*وقت الاستلام:* ',
+                'wa-message-items': '*الطلبات:*\n',
+                'wa-message-item-details': '▫️ *{quantity} × {name}*',
+                'wa-message-item-price': '  السعر: {price} ليرة × {quantity} = {total} ليرة',
+                'wa-message-extras-title': ' *الإضافات:*',
+                'wa-message-extra-details': ' • {extra_quantity} × {extra_text} (+{extra_price} ليرة) = {extra_total} ليرة',
+                'wa-message-notes': '\n*ملاحظات:* {notes}',
+                'wa-message-total': '💰 *الإجمالي: {total} ليرة*',
+                'wa-message-pickup-discount': '  (خصم لعدم وجود توصيل: -30 ليرة)',
+                'wa-message-pizza-discount-2': '  (خصم عرض 2 بيتزا: -40 ليرة)',
+                'wa-message-pizza-discount-3': '  (خصم عرض 3 بيتزا: -60 ليرة)',
+                'wa-message-footer': '\n📍 يرجى تأكيد الطلب',
+                'wa-message-map-link': '\n\n📍 *موقع المطعم:* https://www.google.com/maps?q=41.2140573,32.6633841',
+                'lang-btn': 'EN',
+                'sending-btn': 'جاري الإرسال...',
+                'discount-pizza-2': 'خصم عرض 2 بيتزا: -40 ليرة',
+                'discount-pizza-3': 'خصم عرض 3 بيتزا: -60 ليرة',
+                'discount-delivery': 'خصم توصيل: -30 ليرة',
+                'map-link-text': 'افتح الموقع على الخريطة',
+                'order-summary-title': 'ملخص الطلب',
+                'summary-subtotal': 'المجموع الفرعي: ',
+                'summary-total-price': 'الإجمالي: ',
+                'no-items-in-cart': 'لا توجد أصناف في السلة.'
+            },
+            'en': {
+                'item-margherita-name': 'Napolitana Margherita',
+                'item-pesto-name': 'Napolitana Pesto',
+                'item-focaccia-name': 'Focaccia',
+                'item-new-york-name': 'New York Pizza',
+                'extras-title': 'Extras',
+                'extra-cola-330': 'Cola 330ml',
+                'extra-cola-1l': 'Cola 1 Liter',
+                'extra-mushroom': 'Mushroom',
+                'extra-cheese': 'Extra Cheese',
+                'extra-olives': 'Olives',
+                'extra-sauce': 'Sauce',
+                'send-order-btn': 'Send Order via WhatsApp',
+                'pickup-label': 'Pickup from restaurant',
+                'delivery-label': 'Home Delivery',
+                'name-label': 'Name',
+                'phone-label': 'Phone Number',
+                'address-label': 'Address',
+                'notes-label': 'Notes / Feedback',
+                'pickup-time-label': 'Pickup Time',
+                'select-time-placeholder': 'Select a time',
+                'name-placeholder': 'Enter your name',
+                'phone-placeholder': 'Enter your phone number',
+                'address-placeholder': 'Enter your address',
+                'notes-placeholder': 'Write your notes here...',
+                'alert-no-items': 'Please select at least one item.',
+                'alert-large-order': 'You have more than 20 items. Do you want to proceed?',
+                'alert-whatsapp-success': 'WhatsApp has been opened to send the order!',
+                'alert-cart-cleared': 'Cart cleared successfully!',
+                'alert-form-incomplete': 'Please fill in all required fields (Name and Phone Number).',
+                'alert-address-incomplete': 'Please enter the address for delivery.',
+                'alert-time-incomplete': 'Please select a pickup time.',
+                'alert-clear-cart-confirm': 'Do you want to clear the cart after sending the order?',
+                'wa-message-title': '🍕 *New Order from Pizzaria*',
+                'wa-message-order-type': '*Order Type:* ',
+                'wa-message-pickup': 'Pickup from restaurant',
+                'wa-message-delivery': 'Home Delivery',
+                'wa-message-name': '*Name:* ',
+                'wa-message-phone': '*Phone Number:* ',
+                'wa-message-address': '*Address:* ',
+                'wa-message-pickup-time': '*Pickup Time:* ',
+                'wa-message-items': '*Items:*\n',
+                'wa-message-item-details': '▫️ *{quantity} x {name}*',
+                'wa-message-item-price': '  Price: {price} Lira x {quantity} = {total} Lira',
+                'wa-message-extras-title': ' *Extras:*',
+                'wa-message-extra-details': ' • {extra_quantity} x {extra_text} (+{extra_price} Lira) = {extra_total} Lira',
+                'wa-message-notes': '\n*Notes:* {notes}',
+                'wa-message-total': '💰 *Total: {total} Lira*',
+                'wa-message-pickup-discount': '  (Pickup discount: -30 Lira)',
+                'wa-message-pizza-discount-2': '  (2 Pizza Offer discount: -40 Lira)',
+                'wa-message-pizza-discount-3': '  (3 Pizza Offer discount: -60 Lira)',
+                'wa-message-footer': '\n📍 Please confirm the order',
+                'wa-message-map-link': '\n\n📍 *Restaurant Location:* https://www.google.com/maps?q=41.2140573,32.6633841',
+                'lang-btn': 'AR',
+                'sending-btn': 'Sending...',
+                'discount-pizza-2': '2 Pizza Offer discount: -40 Lira',
+                'discount-pizza-3': '3 Pizza Offer discount: -60 Lira',
+                'discount-delivery': 'Pickup discount: -30 Lira',
+                'map-link-text': 'Open location on Map',
+                'order-summary-title': 'Order Summary',
+                'summary-subtotal': 'Subtotal: ',
+                'summary-total-price': 'Total: ',
+                'no-items-in-cart': 'No items in cart.'
+            }
+        };
+        let currentLang = 'ar';
+        const discountElements = {
+            'delivery': null,
+            'pizza': null
+        };
+        
+        window.addEventListener('load', () => {
+            loadCart();
+            updateLanguage();
+            toggleOrderFields();
+            updateOrderSummary();
+        
+            // --- Added features: search filter and save customer data ---
+            // attach search filter
+            if (document.getElementById('search-box')) {
+                document.getElementById('search-box').addEventListener('input', function() {
+                    const term = this.value.toLowerCase();
+                    document.querySelectorAll('.menu-item').forEach(item => {
+                        const name = item.querySelector('.name-title').textContent.toLowerCase();
+                        if (name.includes(term)) {
+                            item.style.display = '';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            // load saved customer data
+            if(localStorage.getItem('customerName')) document.getElementById('customer-name').value = localStorage.getItem('customerName');
+            if(localStorage.getItem('customerPhone')) document.getElementById('customer-phone').value = localStorage.getItem('customerPhone');
+            // save on input
+            document.getElementById('customer-name').addEventListener('input', () => {
+                localStorage.setItem('customerName', document.getElementById('customer-name').value);
+            });
+            document.getElementById('customer-phone').addEventListener('input', () => {
+                localStorage.setItem('customerPhone', document.getElementById('customer-phone').value);
+            });
+            // -------------------------------------------------------------
+        });
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('lang-toggle').textContent = translations[currentLang]['lang-btn'];
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const elementsToTranslate = document.querySelectorAll('[data-lang-key]');
+            elementsToTranslate.forEach(el => {
+                const key = el.getAttribute('data-lang-key');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+
+            document.getElementById('customer-name').placeholder = translations[currentLang]['name-placeholder'];
+            document.getElementById('customer-phone').placeholder = translations[currentLang]['phone-placeholder'];
+            document.getElementById('customer-address').placeholder = translations[currentLang]['address-placeholder'];
+            document.getElementById('customer-notes').placeholder = translations[currentLang]['notes-placeholder'];
+            document.querySelector('#pickup-time option[value=""]').textContent = translations[currentLang]['select-time-placeholder'];
+
+            document.querySelectorAll('.price').forEach(el => {
+                const price = el.textContent.split(' ')[0];
+                el.textContent = `${price} ${currentLang === 'ar' ? 'ليرة' : 'Lira'}`;
+            });
+            document.querySelectorAll('.extra-price').forEach(el => {
+                const price = el.getAttribute('data-price');
+                el.textContent = `${price} ${currentLang === 'ar' ? 'ليرة' : 'Lira'}`;
+            });
+            
+            updateCart();
+            updateOrderSummary();
+        }
+
+        function increase(item) {
+            if (order[item] < 99) {
+                order[item]++;
+                updateCount(item);
+                toggleExtrasVisibility(item);
+                updateCart();
+                updateOrderSummary();
+                saveCart();
+            }
+        }
+
+        function decrease(item) {
+            if (order[item] > 0) {
+                order[item]--;
+                updateCount(item);
+                toggleExtrasVisibility(item);
+                if (order[item] === 0) {
+                    clearExtras(item);
+                }
+                updateCart();
+                updateOrderSummary();
+                saveCart();
+            }
+        }
+
+        function updateCount(item) {
+            const el = document.getElementById(item + '-count');
+            if (el) {
+                el.textContent = order[item];
+                // Apply the animation effect
+                el.classList.add('quantity-flash');
+                setTimeout(() => {
+                    el.classList.remove('quantity-flash');
+                }, 400); // 400ms duration
+            }
+        }
+
+        function toggleExtrasVisibility(item) {
+            const extrasDiv = document.getElementById('extras-' + item);
+            if (order[item] > 0) {
+                extrasDiv.classList.add('visible');
+            } else {
+                extrasDiv.classList.remove('visible');
+            }
+        }
+
+        function clearExtras(item) {
+            for (const extraKey in extrasQuantities[item]) {
+                extrasQuantities[item][extraKey] = 0;
+                updateExtraCount(item, extraKey);
+            }
+            updateCart();
+            updateOrderSummary();
+            saveCart();
+        }
+
+        function increaseExtra(item, extraKey) {
+            const maxQuantity = extraLimits[extraKey] * order[item];
+            if (extrasQuantities[item][extraKey] < maxQuantity) {
+                extrasQuantities[item][extraKey]++;
+                updateExtraCount(item, extraKey);
+                updateCart();
+                updateOrderSummary();
+                saveCart();
+            } else {
+                showAlert(`لا يمكنك إضافة أكثر من ${maxQuantity} من هذا الصنف.`, 'error');
+            }
+        }
+
+        function decreaseExtra(item, extraKey) {
+            if (extrasQuantities[item][extraKey] > 0) {
+                extrasQuantities[item][extraKey]--;
+                updateExtraCount(item, extraKey);
+                updateCart();
+                updateOrderSummary();
+                saveCart();
+            }
+        }
+
+        function updateExtraCount(item, extraKey) {
+            const el = document.getElementById(item + '-' + extraKey + '-count');
+            if (el) {
+                el.textContent = extrasQuantities[item][extraKey];
+                // Apply the animation effect
+                el.classList.add('quantity-flash');
+                setTimeout(() => {
+                    el.classList.remove('quantity-flash');
+                }, 400); // 400ms duration
+            }
+        }
+
+        function updateCart() {
+            let totalItems = 0;
+            let totalPrice = 0;
+            let pizzaCount = 0;
+            let discountAmount = 0;
+
+            const pizzaItems = ['napolitana-margherita', 'napolitana-pesto', 'focaccia'];
+            pizzaItems.forEach(item => {
+                pizzaCount += order[item] || 0;
+            });
+
+            for (const item in order) {
+                if (order[item] > 0) {
+                    totalItems += order[item];
+                    const menuItem = document.querySelector(`.menu-item[data-key="${item}"]`);
+                    const basePrice = parseInt(menuItem.getAttribute('data-price')) || 0;
+                    totalPrice += order[item] * basePrice;
+                }
+            }
+
+            for (const item in extrasQuantities) {
+                const extrasDiv = document.getElementById(`extras-${item}`);
+                if (extrasDiv) {
+                    for (const extraKey in extrasQuantities[item]) {
+                        const extraQuantity = extrasQuantities[item][extraKey];
+                        if (extraQuantity > 0) {
+                            const extraElement = extrasDiv.querySelector(`[id$="${extraKey}-count"]`).closest('.extra-item');
+                            const extraPrice = parseInt(extraElement.querySelector('.extra-price').getAttribute('data-price')) || 0;
+                            totalPrice += extraPrice * extraQuantity;
+                            totalItems += extraQuantity;
+                        }
+                    }
+                }
+            }
+
+            const orderType = document.querySelector('input[name="order-type"]:checked').value;
+            const cartInfoElement = document.querySelector('#cart .cart-info');
+            
+            // Remove previous discount elements
+            for (const key in discountElements) {
+                if (discountElements[key]) {
+                    discountElements[key].remove();
+                    discountElements[key] = null;
+                }
+            }
+
+            if (totalItems > 0) {
+                // Apply pizza discount
+                if (pizzaCount === 2) {
+                    discountAmount = PIZZA_DISCOUNT_2;
+                    totalPrice -= discountAmount;
+                    discountElements['pizza'] = document.createElement('div');
+                    discountElements['pizza'].textContent = translations[currentLang]['discount-pizza-2'];
+                    discountElements['pizza'].style.color = '#ff6b6b';
+                    discountElements['pizza'].classList.add('pulse-discount');
+                    cartInfoElement.appendChild(discountElements['pizza']);
+                } else if (pizzaCount >= 3) {
+                    discountAmount = PIZZA_DISCOUNT_3;
+                    totalPrice -= discountAmount;
+                    discountElements['pizza'] = document.createElement('div');
+                    discountElements['pizza'].textContent = translations[currentLang]['discount-pizza-3'];
+                    discountElements['pizza'].style.color = '#ff6b6b';
+                    discountElements['pizza'].classList.add('pulse-discount');
+                    cartInfoElement.appendChild(discountElements['pizza']);
+                }
+
+                // Apply delivery discount
+                if (orderType === 'pickup') {
+                    totalPrice -= DELIVERY_FEE;
+                    discountElements['delivery'] = document.createElement('div');
+                    discountElements['delivery'].textContent = translations[currentLang]['discount-delivery'];
+                    discountElements['delivery'].style.color = '#ff6b6b';
+                    discountElements['delivery'].classList.add('pulse-discount');
+                    cartInfoElement.appendChild(discountElements['delivery']);
+                }
+
+                document.getElementById('cart').classList.add('visible');
+                document.getElementById('cart-count').textContent = totalItems;
+                document.getElementById('cart-total').textContent = `${totalPrice} ${currentLang === 'ar' ? 'ليرة' : 'Lira'}`;
+            } else {
+                document.getElementById('cart').classList.remove('visible');
+            }
+        }
+        
+        function updateOrderSummary() {
+            const summaryContainer = document.getElementById('order-summary');
+            const summaryContent = document.getElementById('order-summary-content');
+            const summaryTotalEl = document.getElementById('summary-total');
+            const summaryDiscountsEl = document.getElementById('summary-discounts');
+            summaryContent.innerHTML = '';
+            summaryDiscountsEl.innerHTML = '';
+
+            let hasOrder = false;
+            let subtotal = 0;
+            let pizzaCount = 0;
+            const pizzaItems = ['napolitana-margherita', 'napolitana-pesto', 'focaccia'];
+            
+            pizzaItems.forEach(item => {
+                pizzaCount += order[item] || 0;
+            });
+
+            for (const item in order) {
+                if (order[item] > 0) {
+                    hasOrder = true;
+                    const menuItem = document.querySelector(`.menu-item[data-key="${item}"]`);
+                    const name = menuItem.querySelector('.name-title').textContent.trim();
+                    const basePrice = parseInt(menuItem.getAttribute('data-price')) || 0;
+                    const itemTotal = order[item] * basePrice;
+                    subtotal += itemTotal;
+
+                    const itemDiv = document.createElement('div');
+                    itemDiv.classList.add('summary-item');
+                    const imgSrc = menuItem.querySelector('img') ? menuItem.querySelector('img').getAttribute('src') : '';
+                    itemDiv.innerHTML = `
+                        <img src="${imgSrc}" alt="${name}">
+                        <div>
+                            <div class="summary-item-title">${order[item]} × ${name}</div>
+                            <div class="summary-item-price">${basePrice} ${currentLang === 'ar' ? 'ليرة' : 'Lira'}</div>
+                        </div>
+                    `;
+                    
+                    const extrasDiv = document.createElement('div');
+                    extrasDiv.classList.add('summary-extras');
+                    let hasExtras = false;
+
+                    for (const extraKey in extrasQuantities[item]) {
+                        if (extrasQuantities[item][extraKey] > 0) {
+                            if (!hasExtras) {
+                                hasExtras = true;
+                            }
+                            const extraElement = document.getElementById(`extras-${item}`).querySelector(`[id$="${extraKey}-count"]`).closest('.extra-item');
+                            const extraText = extraElement.querySelector('.extra-info').textContent.trim();
+                            const extraPrice = parseInt(extraElement.querySelector('.extra-price').getAttribute('data-price')) || 0;
+                            const extraTotal = extraPrice * extrasQuantities[item][extraKey];
+                            subtotal += extraTotal;
+                            extrasDiv.innerHTML += `<span>${extrasQuantities[item][extraKey]} × ${extraText} (+${extraPrice} ${currentLang === 'ar' ? 'ليرة' : 'Lira'})</span>`;
+                        }
+                    }
+                    if (hasExtras) {
+                        itemDiv.appendChild(extrasDiv);
+                    }
+                    summaryContent.appendChild(itemDiv);
+                }
+            }
+
+            if (hasOrder) {
+                summaryContainer.classList.add('visible');
+                let finalPrice = subtotal;
+
+                if (pizzaCount === 2) {
+                    finalPrice -= PIZZA_DISCOUNT_2;
+                    const discountText = document.createElement('div');
+                    discountText.textContent = translations[currentLang]['discount-pizza-2'];
+                    summaryDiscountsEl.appendChild(discountText);
+                } else if (pizzaCount >= 3) {
+                    finalPrice -= PIZZA_DISCOUNT_3;
+                    const discountText = document.createElement('div');
+                    discountText.textContent = translations[currentLang]['discount-pizza-3'];
+                    summaryDiscountsEl.appendChild(discountText);
+                }
+
+                const orderType = document.querySelector('input[name="order-type"]:checked').value;
+                if (orderType === 'pickup') {
+                    finalPrice -= DELIVERY_FEE;
+                    const discountText = document.createElement('div');
+                    discountText.textContent = translations[currentLang]['discount-delivery'];
+                    summaryDiscountsEl.appendChild(discountText);
+                }
+
+                summaryTotalEl.textContent = `${translations[currentLang]['summary-total-price']} ${finalPrice} ${currentLang === 'ar' ? 'ليرة' : 'Lira'}`;
+            } else {
+                summaryContainer.classList.remove('visible');
+            }
+        }
+
+        function saveCart() {
+            const cartData = {
+                order: order,
+                extrasQuantities: extrasQuantities
+            };
+            localStorage.setItem('pizzaCart', JSON.stringify(cartData));
+        }
+
+        function loadCart() {
+            const saved = localStorage.getItem('pizzaCart');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    Object.assign(order, data.order);
+                    if (data.extrasQuantities) {
+                        for (const item in data.extrasQuantities) {
+                            Object.assign(extrasQuantities[item], data.extrasQuantities[item]);
+                        }
+                    }
+                    for (const item in order) {
+                        updateCount(item);
+                        toggleExtrasVisibility(item);
+                        for (const extraKey in extrasQuantities[item]) {
+                            updateExtraCount(item, extraKey);
+                        }
+                    }
+                    updateCart();
+                    updateOrderSummary();
+                } catch (e) {
+                    console.error('Error loading cart:', e);
+                    localStorage.removeItem('pizzaCart');
+                }
+            }
+        }
+        
+        function toggleOrderFields() {
+            const addressGroup = document.getElementById('address-group');
+            const mapLinkContainer = document.getElementById('map-link-container');
+            const pickupTimeGroup = document.getElementById('pickup-time-group');
+            const orderType = document.querySelector('input[name="order-type"]:checked').value;
+
+            if (orderType === 'delivery') {
+                addressGroup.style.display = 'block';
+                mapLinkContainer.style.display = 'none';
+                pickupTimeGroup.style.display = 'none';
+            } else {
+                addressGroup.style.display = 'none';
+                mapLinkContainer.style.display = 'block';
+                pickupTimeGroup.style.display = 'block';
+            }
+            updateCart();
+        }
+
+        function validateOrder() {
+            let totalItems = Object.values(order).reduce((sum, qty) => sum + qty, 0);
+            for (const item in extrasQuantities) {
+                for (const extraKey in extrasQuantities[item]) {
+                    totalItems += extrasQuantities[item][extraKey];
+                }
+            }
+
+            if (totalItems === 0) {
+                showAlert(translations[currentLang]['alert-no-items'], 'error');
+                return false;
+            }
+
+            const customerName = document.getElementById('customer-name').value;
+            const customerPhone = document.getElementById('customer-phone').value;
+            const orderType = document.querySelector('input[name="order-type"]:checked').value;
+            const customerAddress = document.getElementById('customer-address').value;
+            const pickupTime = document.getElementById('pickup-time').value;
+
+            if (!customerName || !customerPhone) {
+                showAlert(translations[currentLang]['alert-form-incomplete'], 'error');
+                return false;
+            }
+
+            if (orderType === 'delivery' && !customerAddress) {
+                showAlert(translations[currentLang]['alert-address-incomplete'], 'error');
+                return false;
+            }
+
+            if (orderType === 'pickup' && !pickupTime) {
+                showAlert(translations[currentLang]['alert-time-incomplete'], 'error');
+                return false;
+            }
+
+            if (totalItems > 20) {
+                return confirm(translations[currentLang]['alert-large-order']);
+            }
+
+            return true;
+        }
+
+        function showAlert(message, type = 'error') {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert ${type} visible`;
+            setTimeout(() => {
+                alert.classList.remove('visible');
+            }, 3000);
+        }
+
+        function sendOrder() {
+            if (!validateOrder()) {
+                return;
+            }
+
+            const btn = document.querySelector('.btn');
+            const originalText = btn.textContent;
+            btn.innerHTML = `<span class="loading"></span> ${translations[currentLang]['sending-btn']}`;
+            btn.disabled = true;
+
+            const customerName = document.getElementById('customer-name').value;
+            const customerPhone = document.getElementById('customer-phone').value;
+            const customerNotes = document.getElementById('customer-notes').value;
+            const orderType = document.querySelector('input[name="order-type"]:checked').value;
+            const customerAddress = document.getElementById('customer-address').value;
+            const pickupTime = document.getElementById('pickup-time').value;
+
+            let message = `${translations[currentLang]['wa-message-title']}\n\n`;
+            message += `${translations[currentLang]['wa-message-order-type']} ${translations[currentLang][orderType + '-label']}\n`;
+            message += `${translations[currentLang]['wa-message-name']}${customerName}\n`;
+            message += `${translations[currentLang]['wa-message-phone']}${customerPhone}\n`;
+            
+            if (orderType === 'delivery') {
+                message += `${translations[currentLang]['wa-message-address']}${customerAddress}\n`;
+            } else {
+                message += `${translations[currentLang]['wa-message-pickup-time']}${pickupTime}\n`;
+            }
+            
+            message += `\n${translations[currentLang]['wa-message-items']}`;
+
+            let total = 0;
+            let hasOrder = false;
+
+            const pizzaItems = ['napolitana-margherita', 'napolitana-pesto', 'focaccia'];
+            let pizzaCount = 0;
+            pizzaItems.forEach(item => {
+                pizzaCount += order[item] || 0;
+            });
+
+            for (const item in order) {
+                if (order[item] > 0) {
+                    hasOrder = true;
+                    const menuItem = document.querySelector(`.menu-item[data-key="${item}"]`);
+                    const name = menuItem ? menuItem.querySelector('.name-title').textContent.trim() : item;
+                    const basePrice = parseInt(menuItem.getAttribute('data-price')) || 0;
+                    const itemTotal = order[item] * basePrice;
+                    message += translations[currentLang]['wa-message-item-details'].replace('{quantity}', order[item]).replace('{name}', name) + '\n';
+                    message += translations[currentLang]['wa-message-item-price'].replace('{price}', basePrice).replace('{quantity}', order[item]).replace('{total}', itemTotal) + '\n';
+                    total += itemTotal;
+
+                    let hasExtras = false;
+                    for (const extraKey in extrasQuantities[item]) {
+                        if (extrasQuantities[item][extraKey] > 0) {
+                            if (!hasExtras) {
+                                message += translations[currentLang]['wa-message-extras-title'] + '\n';
+                                hasExtras = true;
+                            }
+                            const extraElement = document.getElementById(`extras-${item}`).querySelector(`[id$="${extraKey}-count"]`).closest('.extra-item');
+                            const extraText = extraElement.querySelector('.extra-info').textContent.trim();
+                            const extraPrice = parseInt(extraElement.querySelector('.extra-price').getAttribute('data-price')) || 0;
+                            const extraTotal = extraPrice * extrasQuantities[item][extraKey];
+                            message += translations[currentLang]['wa-message-extra-details'].replace('{extra_quantity}', extrasQuantities[item][extraKey]).replace('{extra_text}', extraText).replace('{extra_price}', extraPrice).replace('{extra_total}', extraTotal) + '\n';
+                            total += extraTotal;
+                        }
+                    }
+                    message += '\n';
+                }
+            }
+
+            if (pizzaCount === 2) {
+                total -= PIZZA_DISCOUNT_2;
+                message += translations[currentLang]['wa-message-pizza-discount-2'] + '\n';
+            } else if (pizzaCount >= 3) {
+                total -= PIZZA_DISCOUNT_3;
+                message += translations[currentLang]['wa-message-pizza-discount-3'] + '\n';
+            }
+
+            if (orderType === 'pickup') {
+                total -= DELIVERY_FEE;
+                message += translations[currentLang]['wa-message-pickup-discount'] + '\n';
+            }
+
+            if (customerNotes) {
+                message += translations[currentLang]['wa-message-notes'].replace('{notes}', customerNotes) + '\n\n';
+            }
+
+            message += translations[currentLang]['wa-message-total'].replace('{total}', total) + '\n';
+            
+            if (orderType === 'pickup') {
+                message += translations[currentLang]['wa-message-map-link'];
+            }
+
+            message += translations[currentLang]['wa-message-footer'];
+
+            const phone = '905342886459';
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+            setTimeout(() => {
+                window.open(url, '_blank');
+                showAlert(translations[currentLang]['alert-whatsapp-success'], 'success');
+                btn.textContent = originalText;
+                btn.disabled = false;
+                setTimeout(() => {
+                    if (confirm(translations[currentLang]['alert-clear-cart-confirm'])) {
+                        clearCart();
+                    }
+                }, 2000);
+            }, 1500);
+        }
+
+        function clearCart() {
+            for (const item in order) {
+                order[item] = 0;
+                updateCount(item);
+                toggleExtrasVisibility(item);
+                clearExtras(item);
+            }
+            updateCart();
+            updateOrderSummary();
+            localStorage.removeItem('pizzaCart');
+            showAlert(translations[currentLang]['alert-cart-cleared'], 'success');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                e.preventDefault();
+                sendOrder();
+            }
+            if (e.ctrlKey && e.key === 'Delete') {
+                e.preventDefault();
+                if (confirm(translations[currentLang]['alert-clear-cart-confirm'])) {
+                    clearCart();
+                }
+            }
+        });
+    
+        // Warn if cart is not empty before leaving
+        window.addEventListener('beforeunload', function (e) {
+            let hasItems = Object.values(order).some(qty => qty > 0);
+            if (!hasItems) {
+                // also check extras
+                for (const item in extrasQuantities) {
+                    for (const k in extrasQuantities[item]) {
+                        if (extrasQuantities[item][k] > 0) hasItems = true;
+                    }
+                }
+            }
+            if (hasItems) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>
