@@ -1,18 +1,16 @@
 <!DOCTYPE html>
-
-<html dir="rtl" lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>بيتزاريا - القائمة</title>
-<style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>بيتزاريا - القائمة</title>
+    <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
         body {
             margin: 0;
             font-family: 'Cairo', sans-serif;
             background-color: #121212;
             color: #fff;
-            padding-bottom: 90px;
         }
         .container {
             max-width: 480px;
@@ -67,24 +65,12 @@
         .social-icons a img:hover {
             transform: scale(1.1);
         }
-        /* Fixed Actions Container */
-        .fixed-actions-container {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 10px 15px;
-            background-color: #121212;
-            border-top: 1px solid #333;
-            z-index: 2000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
         /* Smart Cart */
         .cart-container {
-            flex-grow: 1;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
             background: #25D366;
             border-radius: 25px;
             padding: 15px 25px;
@@ -93,11 +79,10 @@
             display: none;
             cursor: pointer;
             transition: all 0.3s ease;
-            text-align: center;
         }
         .cart-container:hover {
             background: #1ebe57;
-            transform: scale(1.05);
+            transform: translateX(-50%) scale(1.05);
         }
         .cart-container.visible {
             display: block;
@@ -105,7 +90,6 @@
         .cart-info {
             display: flex;
             align-items: center;
-            justify-content: center;
             gap: 10px;
             color: white;
             font-weight: 700;
@@ -158,6 +142,33 @@
             font-weight: 700;
             font-size: 1.6rem;
         }
+        .size-options {
+            margin: 10px 0;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .size-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .size-option input[type="radio"] {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #555;
+            border-radius: 50%;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .size-option input[type="radio"]:checked {
+            border-color: #25D366;
+            background-color: #25D366;
+        }
         .price {
             font-weight: 700;
             font-size: 1.3rem;
@@ -198,15 +209,6 @@
             width: 50px;
             text-align: center;
             user-select: none;
-            transition: color 0.3s ease; /* Added transition for the animation */
-        }
-        /* Quantity flash animation */
-        @keyframes quantityFlash {
-            0% { color: #f5c518; } /* Flash color */
-            100% { color: #fff; }
-        }
-        .quantity-flash {
-            animation: quantityFlash 0.4s ease;
         }
         /* Extras Section */
         .extras-container {
@@ -288,7 +290,6 @@
             text-align: center;
             font-size: 1.1rem;
             user-select: none;
-            transition: color 0.3s ease; /* Added transition for the animation */
         }
         /* Order Summary Styles */
         .order-summary-container {
@@ -389,6 +390,17 @@
         .form-group select:focus {
             outline: none;
             border-color: #f5c518;
+            box-shadow: 0 0 0 2px rgba(245, 197, 24, 0.2);
+        }
+        .form-group input:valid {
+            border-color: #25D366;
+        }
+        .form-group input:invalid {
+            border-color: #ff6b6b;
+        }
+        datalist {
+            background-color: #222;
+            color: #fff;
         }
         .form-group textarea {
             resize: vertical;
@@ -421,7 +433,6 @@
         }
         /* Submit Button */
         .btn {
-            flex-grow: 1;
             background-color: #25D366;
             border: none;
             color: white;
@@ -432,6 +443,7 @@
             width: 100%;
             cursor: pointer;
             transition: background-color 0.3s ease;
+            margin-bottom: 80px;
         }
         .btn:hover {
             background-color: #1ebe57;
@@ -530,343 +542,289 @@
                 justify-content: center;
             }
         }
-    
-    /* Responsive product list */
-    @media (max-width: 600px) {
-        .menu-item {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            text-align: left;
-        }
-        .menu-item img {
-            width: 40%;
-            border-radius: 12px;
-        }
-        .name-title, .price {
-            text-align: left;
-        }
-        .quantity-controls {
-            justify-content: flex-start;
-        }
-    }
-    /* Small image in order summary */
-    .summary-item {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-    .summary-item img {
-        width: 40px;
-        height: 40px;
-        object-fit: cover;
-        border-radius: 6px;
-    }
-</style>
+    </style>
 </head>
 <body>
-<div class="container">
-<div class="language-switcher">
-<button id="lang-toggle" onclick="toggleLanguage()">EN</button>
-</div>
-<div class="background-top">
-<div class="social-icons">
-<a aria-label="حسابنا على انستغرام" href="https://www.instagram.com/pizzaria.kbu/" target="_blank">
-<img alt="أيقونة انستغرام" src="images/instagram.png"/>
-</a>
-</div>
-</div><div style="margin-bottom: 20px; text-align: center;"><input id="search-box" placeholder="ابحث عن البيتزا..." style="width: 90%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem;" type="text"/></div>
-<div class="menu-item" data-key="napolitana-margherita" data-price="185">
-<img alt="نابوليتانا مارغريتا" src="images/pizza-margherita-600x369.png"/>
-<div class="name-title" data-lang-key="item-margherita-name">نابوليتانا مارغريتا</div>
-<div class="price">185 ليرة</div>
-<div class="quantity-controls">
-<button aria-label="تقليل الكمية" onclick="decrease('napolitana-margherita')">-</button>
-<div class="quantity-count" id="napolitana-margherita-count">0</div>
-<button aria-label="زيادة الكمية" onclick="increase('napolitana-margherita')">+</button>
-</div>
-<div class="extras-container" id="extras-napolitana-margherita">
-<div class="extras-title" data-lang-key="extras-title">الإضافات</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-cola-330">
+    <div class="container">
+        <div class="language-switcher">
+            <button id="lang-toggle" onclick="toggleLanguage()">EN</button>
+        </div>
+        <div class="background-top">
+            <div class="social-icons">
+                <a href="https://www.instagram.com/pizzaria.home/?utm_source=ig_web_button_share_sheet" target="_blank" aria-label="حسابنا على انستغرام">
+                    <img src="images/instagram.png" alt="أيقونة انستغرام">
+                </a>
+            </div>
+        </div>
+
+        <div class="menu-item" data-price="180" data-key="napolitana-margherita">
+            <img src="images/pizza-margherita-600x369.png" alt="نابوليتانا مارغريتا" />
+            <div class="name-title" data-lang-key="item-margherita-name">نابوليتانا مارغريتا</div>
+            <div class="size-options">
+                <label class="size-option">
+                    <input type="radio" name="margherita-size" value="regular" checked>
+                    <span>عادي - 180 ليرة</span>
+                </label>
+                <label class="size-option">
+                    <input type="radio" name="margherita-size" value="large">
+                    <span>كبير - 220 ليرة</span>
+                </label>
+            </div>
+            <div class="quantity-controls">
+                <button onclick="decrease('napolitana-margherita')" aria-label="تقليل الكمية">-</button>
+                <div class="quantity-count" id="napolitana-margherita-count">0</div>
+                <button onclick="increase('napolitana-margherita')" aria-label="زيادة الكمية">+</button>
+            </div>
+            <div class="extras-container" id="extras-napolitana-margherita">
+                <div class="extras-title" data-lang-key="extras-title">الإضافات</div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-cola-330">
                             كولا 330مل
-                            <img alt="كولا 330مل" src="images/cola_330ml.png">
-</img></div>
-<span class="extra-price" data-price="30">30 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-margherita', 'cola-330')">-</button>
-<span class="extra-quantity-count" id="napolitana-margherita-cola-330-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-margherita', 'cola-330')">+</button>
-</div>
-</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-cola-1l">
+                            <img src="images/le cola 330 ml.png" alt="كولا 330مل" />
+                        </div>
+                        <span class="extra-price" data-price="220">220 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('napolitana-margherita', 'cola-330')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="napolitana-margherita-cola-330-count">0</span>
+                        <button onclick="increaseExtra('napolitana-margherita', 'cola-330')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-cola-1l">
                             كولا 1 لتر
-                            <img alt="كولا 1 لتر" src="images/kola_1l.png"/>
-</div>
-<span class="extra-price" data-price="45">45 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-margherita', 'cola-1l')">-</button>
-<span class="extra-quantity-count" id="napolitana-margherita-cola-1l-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-margherita', 'cola-1l')">+</button>
-</div>
-</div>
-</div>
-</div>
-<div class="menu-item" data-key="napolitana-pesto" data-price="185">
-<img alt="نابوليتانا شاورما" src="images/pizza-pesto.png"/>
-<div class="name-title" data-lang-key="item-pesto-name">نابوليتانا شاورما</div>
-<div class="price">185 ليرة</div>
-<div class="quantity-controls">
-<button aria-label="تقليل الكمية" onclick="decrease('napolitana-pesto')">-</button>
-<div class="quantity-count" id="napolitana-pesto-count">0</div>
-<button aria-label="زيادة الكمية" onclick="increase('napolitana-pesto')">+</button>
-</div>
-<div class="extras-container" id="extras-napolitana-pesto">
-<div class="extras-title" data-lang-key="extras-title">الإضافات</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-cola-330">
+                            <img src="images/le cola 1 lt.png" alt="كولا 1 لتر" />
+                        </div>
+                        <span class="extra-price" data-price="45">45 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('napolitana-margherita', 'cola-1l')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="napolitana-margherita-cola-1l-count">0</span>
+                        <button onclick="increaseExtra('napolitana-margherita', 'cola-1l')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-price="180" data-key="napolitana-pesto">
+            <img src="images/pizza-pesto.jpg" alt="نابوليتانا بيستو" />
+            <div class="name-title" data-lang-key="item-pesto-name">نابوليتانا بيستو</div>
+            <div class="size-options">
+                <label class="size-option">
+                    <input type="radio" name="pesto-size" value="regular" checked>
+                    <span>عادي - 180 ليرة</span>
+                </label>
+                <label class="size-option">
+                    <input type="radio" name="pesto-size" value="large">
+                    <span>كبير - 220 ليرة</span>
+                </label>
+            </div>
+            <div class="quantity-controls">
+                <button onclick="decrease('napolitana-pesto')" aria-label="تقليل الكمية">-</button>
+                <div class="quantity-count" id="napolitana-pesto-count">0</div>
+                <button onclick="increase('napolitana-pesto')" aria-label="زيادة الكمية">+</button>
+            </div>
+            <div class="extras-container" id="extras-napolitana-pesto">
+                <div class="extras-title" data-lang-key="extras-title">الإضافات</div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-cola-330">
                             كولا 330مل
-                            <img alt="كولا 330مل" src="images/cola_330ml.png"/>
-</div>
-<span class="extra-price" data-price="30">30 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-pesto', 'cola-330')">-</button>
-<span class="extra-quantity-count" id="napolitana-pesto-cola-330-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-pesto', 'cola-330')">+</button>
-</div>
-</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-cola-1l">
+                            <img src="images/cola_330ml.png" alt="كولا 330مل" />
+                        </div>
+                        <span class="extra-price" data-price="220">220 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('napolitana-pesto', 'cola-330')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="napolitana-pesto-cola-330-count">0</span>
+                        <button onclick="increaseExtra('napolitana-pesto', 'cola-330')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-cola-1l">
                             كولا 1 لتر
-                            <img alt="كولا 1 لتر" src="images/kola_1l.png"/>
-</div>
-<span class="extra-price" data-price="45">45 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-pesto', 'cola-1l')">-</button>
-<span class="extra-quantity-count" id="napolitana-pesto-cola-1l-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-pesto', 'cola-1l')">+</button>
-</div>
-</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-mushroom">
+                            <img src="images/kola_1l.png" alt="كولا 1 لتر" />
+                        </div>
+                        <span class="extra-price" data-price="45">45 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('napolitana-pesto', 'cola-1l')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="napolitana-pesto-cola-1l-count">0</span>
+                        <button onclick="increaseExtra('napolitana-pesto', 'cola-1l')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-mushroom">
                             فطر
-                            <img alt="فطر" src="images/mushroom.webp"/>
-</div>
-<span class="extra-price" data-price="10">10 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('napolitana-pesto', 'mushroom')">-</button>
-<span class="extra-quantity-count" id="napolitana-p
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('napolitana-pesto', 'mushroom')">+</button>
-</div>
-</div>
-</div>
-</div>
-<div class="menu-item" data-key="focaccia" data-price="150">
-<img alt="فوكاتشا" src="images/Focaccia.png"/>
-<div class="name-title" data-lang-key="item-focaccia-name">فوكاتشا</div>
-<div class="price">150 ليرة</div>
-<div class="quantity-controls">
-<button aria-label="تقليل الكمية" onclick="decrease('focaccia')">-</button>
-<div class="quantity-count" id="focaccia-count">0</div>
-<button aria-label="زيادة الكمية" onclick="increase('focaccia')">+</button>
-</div>
-<div class="extras-container" id="extras-focaccia">
-<div class="extras-title" data-lang-key="extras-title">الإضافات</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-cola-330">
+                            <img src="images/mushroom.webp" alt="فطر" />
+                        </div>
+                        <span class="extra-price" data-price="10">10 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('napolitana-pesto', 'mushroom')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="napolitana-pesto-mushroom-count">0</span>
+                        <button onclick="increaseExtra('napolitana-pesto', 'mushroom')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-item" data-price="40" data-key="focaccia">
+            <img src="images/Focaccia.png" alt="فوكاتشا 330 جرام" />
+            <div class="name-title" data-lang-key="item-focaccia-name">فوكاتشا 330 جرام</div>
+            <div class="price">40 ليرة</div>
+            <div class="quantity-controls">
+                <button onclick="decrease('focaccia')" aria-label="تقليل الكمية">-</button>
+                <div class="quantity-count" id="focaccia-count">0</div>
+                <button onclick="increase('focaccia')" aria-label="زيادة الكمية">+</button>
+            </div>
+            <div class="extras-container" id="extras-focaccia">
+                <div class="extras-title" data-lang-key="extras-title">الإضافات</div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-cola-330">
                             كولا 330مل
-                            <img alt="كولا 330مل" src="images/cola_330ml.png"/>
-</div>
-<span class="extra-price" data-price="30">30 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('focaccia', 'cola-330')">-</button>
-<span class="extra-quantity-count" id="focaccia-cola-330-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('focaccia', 'cola-330')">+</button>
-</div>
-</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-cola-1l">
+                            <img src="images/cola_330ml.png" alt="كولا 330مل" />
+                        </div>
+                        <span class="extra-price" data-price="220">220 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('focaccia', 'cola-330')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="focaccia-cola-330-count">0</span>
+                        <button onclick="increaseExtra('focaccia', 'cola-330')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-cola-1l">
                             كولا 1 لتر
-                            <img alt="كولا 1 لتر" src="images/kola_1l.png"/>
-</div>
-<span class="extra-price" data-price="45">45 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('focaccia', 'cola-1l')">-</button>
-<span class="extra-quantity-count" id="focaccia-cola-1l-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('focaccia', 'cola-1l')">+</button>
-</div>
-</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-cheese">
+                            <img src="images/kola_1l.png" alt="كولا 1 لتر" />
+                        </div>
+                        <span class="extra-price" data-price="45">45 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('focaccia', 'cola-1l')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="focaccia-cola-1l-count">0</span>
+                        <button onclick="increaseExtra('focaccia', 'cola-1l')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-cheese">
                             جبنة إضافية
-                            <img alt="جبنة إضافية" src="images/جبنة.jpeg"/>
-</div>
-<span class="extra-price" data-price="20">20 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('focaccia', 'extra-cheese')">-</button>
-<span class="extra-quantity-count" id="focaccia-extra-cheese-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('focaccia', 'extra-cheese')">+</button>
-</div>
-</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-olives">
+                            <img src="images/جبنة.jpeg" alt="جبنة إضافية" />
+                        </div>
+                        <span class="extra-price" data-price="20">20 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('focaccia', 'extra-cheese')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="focaccia-extra-cheese-count">0</span>
+                        <button onclick="increaseExtra('focaccia', 'extra-cheese')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-olives">
                             زيتون
-                            <img alt="زيتون" src="images/زيتون.jpg"/>
-</div>
-<span class="extra-price" data-price="10">10 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('focaccia', 'olives')">-</button>
-<span class="extra-quantity-count" id="focaccia-olives-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('focaccia', 'olives')">+</button>
-</div>
-</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-sauce">
+                            <img src="images/زيتون.jpg" alt="زيتون" />
+                        </div>
+                        <span class="extra-price" data-price="10">10 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('focaccia', 'olives')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="focaccia-olives-count">0</span>
+                        <button onclick="increaseExtra('focaccia', 'olives')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-sauce">
                             صوص
-                            <img alt="صوص" src="images/صوص.jpg"/>
-</div>
-<span class="extra-price" data-price="10">10 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('focaccia', 'sauce')">-</button>
-<span class="extra-quantity-count" id="focaccia-sauce-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('focaccia', 'sauce')">+</button>
-</div>
-</div>
-</div>
-</div>
-<div class="menu-item" data-key="new-york-pizza" data-price="200">
-<img alt="نيويورك بيتزا" src="images/New-York-Style-Pizza-.jpg"/>
-<div class="name-title" data-lang-key="item-new-york-name">نيويورك بيتزا</div>
-<div class="price">200 ليرة</div>
-<div class="quantity-controls">
-<button aria-label="تقليل الكمية" onclick="decrease('new-york-pizza')">-</button>
-<div class="quantity-count" id="new-york-pizza-count">0</div>
-<button aria-label="زيادة الكمية" onclick="increase('new-york-pizza')">+</button>
-</div>
-<div class="extras-container" id="extras-new-york-pizza">
-<div class="extras-title" data-lang-key="extras-title">الإضافات</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-cola-330">
-                    كولا 330مل
-                    <img alt="كولا 330مل" src="images/cola_330ml.png"/>
-</div>
-<span class="extra-price" data-price="30">30 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('new-york-pizza', 'cola-330')">-</button>
-<span class="extra-quantity-count" id="new-york-pizza-cola-330-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('new-york-pizza', 'cola-330')">+</button>
-</div>
-</div>
-<div class="extra-item">
-<div class="extra-content">
-<div class="extra-info" data-lang-key="extra-cola-1l">
-                    كولا 1 لتر
-                    <img alt="كولا 1 لتر" src="images/kola_1l.png"/>
-</div>
-<span class="extra-price" data-price="45">45 ليرة</span>
-</div>
-<div class="extra-controls">
-<button aria-label="تقليل كمية الإضافة" onclick="decreaseExtra('new-york-pizza', 'cola-1l')">-</button>
-<span class="extra-quantity-count" id="new-york-pizza-cola-1l-count">0</span>
-<button aria-label="زيادة كمية الإضافة" onclick="increaseExtra('new-york-pizza', 'cola-1l')">+</button>
-</div>
-</div>
-</div>
-</div>
-<div class="order-summary-container" id="order-summary">
-<div class="order-summary-title" data-lang-key="order-summary-title">ملخص الطلب</div>
-<div class="order-summary-content" id="order-summary-content">
-</div>
-<div class="summary-discounts" id="summary-discounts"></div>
-<div class="summary-total" id="summary-total"></div>
-</div>
-<div class="order-form">
-<div class="form-group radio-group">
-<label>
-<input checked="" name="order-type" onchange="toggleOrderFields(); updateOrderSummary();" type="radio" value="pickup"/>
-<span data-lang-key="pickup-label">استلام من المطعم</span>
-</label>
-<label>
-<input name="order-type" onchange="toggleOrderFields(); updateOrderSummary();" type="radio" value="delivery"/>
-<span data-lang-key="delivery-label">التوصيل للمنزل</span>
-</label>
-</div>
-<div class="form-group">
-<label data-lang-key="name-label" for="customer-name">الاسم</label>
-<input id="customer-name" placeholder="ادخل اسمك الكامل" type="text"/>
-</div>
-<div class="form-group">
-<label data-lang-key="phone-label" for="customer-phone">رقم الهاتف</label>
-<input id="customer-phone" placeholder="ادخل رقم هاتفك" type="tel"/>
-</div>
-<div class="form-group" id="address-group" style="display: none;">
-<label data-lang-key="address-label" for="customer-address">العنوان</label>
-<input id="customer-address" placeholder="ادخل عنوانك" type="text"/>
-</div>
-<div class="form-group" id="pickup-time-group">
-<label data-lang-key="pickup-time-label" for="pickup-time">وقت الاستلام</label>
-<select id="pickup-time">
-<option data-lang-key="select-time-placeholder" value="">اختر وقتاً</option>
-<option value="18:00">18:00 (06:00 PM)</option>
-<option value="18:30">18:30 (06:30 PM)</option>
-<option value="19:00">19:00 (07:00 PM)</option>
-<option value="19:30">19:30 (07:30 PM)</option>
-<option value="20:00">20:00 (08:00 PM)</option>
-<option value="20:30">20:30 (08:30 PM)</option>
-<option value="21:00">21:00 (09:00 PM)</option>
-<option value="21:30">21:30 (09:30 PM)</option>
-</select>
-</div>
-<div class="form-group">
-<label data-lang-key="notes-label" for="customer-notes">ملاحظات / تقييم</label>
-<textarea id="customer-notes" placeholder="اكتب ملاحظاتك هنا..."></textarea>
-</div>
-<div class="map-link-container" id="map-link-container">
-<a data-lang-key="map-link-text" href="https://www.google.com/maps?q=41.2140573,32.6633841" target="_blank">
+                            <img src="images/صوص.jpg" alt="صوص"/>
+                        </div>
+                        <span class="extra-price" data-price="10">10 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('focaccia', 'sauce')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="focaccia-sauce-count">0</span>
+                        <button onclick="increaseExtra('focaccia', 'sauce')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-summary-container" id="order-summary">
+            <div class="order-summary-title" data-lang-key="order-summary-title">ملخص الطلب</div>
+            <div class="order-summary-content" id="order-summary-content">
+                </div>
+            <div id="summary-discounts" class="summary-discounts"></div>
+            <div id="summary-total" class="summary-total"></div>
+        </div>
+        
+        <form class="order-form" autocomplete="on">
+            <div class="form-group radio-group">
+                <label>
+                    <input type="radio" name="order-type" value="pickup" onchange="toggleOrderFields(); updateOrderSummary();">
+                    <span data-lang-key="pickup-label">استلام من المطعم</span>
+                </label>
+                <label>
+                    <input type="radio" name="order-type" value="delivery" onchange="toggleOrderFields(); updateOrderSummary();" checked>
+                    <span data-lang-key="delivery-label">التوصيل للمنزل</span>
+                </label>
+            </div>
+            <div class="form-group">
+                <label for="customer-phone" data-lang-key="phone-label">رقم الهاتف</label>
+                <input type="tel" id="customer-phone" placeholder="ادخل رقم هاتفك" autocomplete="tel" name="phone">
+            </div>
+            <div class="form-group" id="address-group" style="display: none;">
+                <label for="customer-address" data-lang-key="address-label">العنوان</label>
+                <input type="text" id="customer-address" placeholder="ادخل عنوانك" autocomplete="street-address" name="address">
+            </div>
+            <div class="form-group" id="pickup-time-group">
+                <label for="pickup-time" data-lang-key="pickup-time-label">وقت الاستلام</label>
+                <select id="pickup-time" autocomplete="off" name="pickup-time">
+                    <option value="" data-lang-key="select-time-placeholder">اختر وقتاً</option>
+                    <option value="18:00">18:00 (06:00 PM)</option>
+                    <option value="18:30">18:30 (06:30 PM)</option>
+                    <option value="19:00">19:00 (07:00 PM)</option>
+                    <option value="19:30">19:30 (07:30 PM)</option>
+                    <option value="20:00">20:00 (08:00 PM)</option>
+                    <option value="20:30">20:30 (08:30 PM)</option>
+                    <option value="21:00">21:00 (09:00 PM)</option>
+                    <option value="21:30">21:30 (09:30 PM)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="customer-notes" data-lang-key="notes-label">ملاحظات / تقييم</label>
+                <textarea id="customer-notes" placeholder="اكتب ملاحظاتك هنا..." autocomplete="additional-info" name="notes"></textarea>
+            </div>
+            <div class="map-link-container" id="map-link-container">
+                <a href="https://www.google.com/maps?q=41.2140573,32.6633841" target="_blank" data-lang-key="map-link-text">
                     افتح الموقع على الخريطة
                 </a>
-</div>
-</div>
-</div>
-<div class="fixed-actions-container">
-<div class="cart-container" id="cart" onclick="sendOrder()">
-<div class="cart-info">
-<div class="cart-count" id="cart-count">0</div>
-<div class="cart-total" id="cart-total">0 ليرة</div>
-</div>
-</div>
-<button class="btn" data-lang-key="send-order-btn" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
-</div>
-<div class="alert" id="alert"></div>
-<script>
+            </div>
+        </form>
+        <button class="btn" onclick="sendOrder()" data-lang-key="send-order-btn">إرسال الطلب عبر واتساب</button>
+    </div>
+
+    <div class="cart-container" id="cart" onclick="sendOrder()">
+        <div class="cart-info">
+            <div class="cart-count" id="cart-count">0</div>
+            <div class="cart-total" id="cart-total">0 ليرة</div>
+        </div>
+    </div>
+
+    <div class="alert" id="alert"></div>
+
+    <script>
         const order = {
             'napolitana-margherita': 0,
             'napolitana-pesto': 0,
             'focaccia': 0,
-            'new-york-pizza': 0,
         };
         const extrasQuantities = {
             'napolitana-margherita': {
@@ -884,10 +842,6 @@
                 'extra-cheese': 0,
                 'olives': 0,
                 'sauce': 0
-            },
-            'new-york-pizza': { 
-                'cola-330': 0, 
-                'cola-1l': 0 
             }
         };
         // Extra item limits
@@ -897,7 +851,7 @@
             'mushroom': 2,
             'extra-cheese': 1,
             'olives': 1,
-            'sauce': 1
+            'sauce': 1,
         };
         const DELIVERY_FEE = 30;
         const PIZZA_DISCOUNT_2 = 40;
@@ -905,9 +859,8 @@
         const translations = {
             'ar': {
                 'item-margherita-name': 'نابوليتانا مارغريتا',
-                'item-pesto-name': 'نابوليتانا شاورما',
-                'item-focaccia-name': 'فوكاتشا',
-                'item-new-york-name': 'نيويورك بيتزا',
+                'item-pesto-name': 'نابوليتانا بيستو',
+                'item-focaccia-name': 'فوكاتشا 300 جرام',
                 'extras-title': 'الإضافات',
                 'extra-cola-330': 'كولا 330مل',
                 'extra-cola-1l': 'كولا 1 لتر',
@@ -915,6 +868,7 @@
                 'extra-cheese': 'جبنة إضافية',
                 'extra-olives': 'زيتون',
                 'extra-sauce': 'صوص',
+                'extra-large-size': 'حجم كبير',
                 'send-order-btn': 'إرسال الطلب عبر واتساب',
                 'pickup-label': 'استلام من المطعم',
                 'delivery-label': 'التوصيل للمنزل',
@@ -970,8 +924,7 @@
             'en': {
                 'item-margherita-name': 'Napolitana Margherita',
                 'item-pesto-name': 'Napolitana Pesto',
-                'item-focaccia-name': 'Focaccia',
-                'item-new-york-name': 'New York Pizza',
+                'item-focaccia-name': 'Focaccia 300 gram',
                 'extras-title': 'Extras',
                 'extra-cola-330': 'Cola 330ml',
                 'extra-cola-1l': 'Cola 1 Liter',
@@ -979,6 +932,7 @@
                 'extra-cheese': 'Extra Cheese',
                 'extra-olives': 'Olives',
                 'extra-sauce': 'Sauce',
+                'extra-large-size': 'Large Size',
                 'send-order-btn': 'Send Order via WhatsApp',
                 'pickup-label': 'Pickup from restaurant',
                 'delivery-label': 'Home Delivery',
@@ -1043,33 +997,6 @@
             updateLanguage();
             toggleOrderFields();
             updateOrderSummary();
-        
-            // --- Added features: search filter and save customer data ---
-            // attach search filter
-            if (document.getElementById('search-box')) {
-                document.getElementById('search-box').addEventListener('input', function() {
-                    const term = this.value.toLowerCase();
-                    document.querySelectorAll('.menu-item').forEach(item => {
-                        const name = item.querySelector('.name-title').textContent.toLowerCase();
-                        if (name.includes(term)) {
-                            item.style.display = '';
-                        } else {
-                            item.style.display = 'none';
-                        }
-                    });
-                });
-            }
-            // load saved customer data
-            if(localStorage.getItem('customerName')) document.getElementById('customer-name').value = localStorage.getItem('customerName');
-            if(localStorage.getItem('customerPhone')) document.getElementById('customer-phone').value = localStorage.getItem('customerPhone');
-            // save on input
-            document.getElementById('customer-name').addEventListener('input', () => {
-                localStorage.setItem('customerName', document.getElementById('customer-name').value);
-            });
-            document.getElementById('customer-phone').addEventListener('input', () => {
-                localStorage.setItem('customerPhone', document.getElementById('customer-phone').value);
-            });
-            // -------------------------------------------------------------
         });
 
         function toggleLanguage() {
@@ -1088,10 +1015,29 @@
                 }
             });
 
-            document.getElementById('customer-name').placeholder = translations[currentLang]['name-placeholder'];
             document.getElementById('customer-phone').placeholder = translations[currentLang]['phone-placeholder'];
             document.getElementById('customer-address').placeholder = translations[currentLang]['address-placeholder'];
             document.getElementById('customer-notes').placeholder = translations[currentLang]['notes-placeholder'];
+            
+            // Load saved data
+            if(localStorage.getItem('customerPhone')) document.getElementById('customer-phone').value = localStorage.getItem('customerPhone');
+            if(localStorage.getItem('customerAddress')) document.getElementById('customer-address').value = localStorage.getItem('customerAddress');
+            
+            // Auto-save on input
+            document.getElementById('customer-phone').addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
+                if (value.startsWith('90')) {
+                    value = value.substring(2); // Remove country code if present
+                }
+                if (value.length > 10) {
+                    value = value.substring(0, 10); // Limit to 10 digits
+                }
+                e.target.value = value;
+                localStorage.setItem('customerPhone', value);
+            });
+            document.getElementById('customer-address').addEventListener('input', (e) => {
+                localStorage.setItem('customerAddress', e.target.value);
+            });
             document.querySelector('#pickup-time option[value=""]').textContent = translations[currentLang]['select-time-placeholder'];
 
             document.querySelectorAll('.price').forEach(el => {
@@ -1134,14 +1080,7 @@
 
         function updateCount(item) {
             const el = document.getElementById(item + '-count');
-            if (el) {
-                el.textContent = order[item];
-                // Apply the animation effect
-                el.classList.add('quantity-flash');
-                setTimeout(() => {
-                    el.classList.remove('quantity-flash');
-                }, 400); // 400ms duration
-            }
+            if (el) el.textContent = order[item];
         }
 
         function toggleExtrasVisibility(item) {
@@ -1188,14 +1127,7 @@
 
         function updateExtraCount(item, extraKey) {
             const el = document.getElementById(item + '-' + extraKey + '-count');
-            if (el) {
-                el.textContent = extrasQuantities[item][extraKey];
-                // Apply the animation effect
-                el.classList.add('quantity-flash');
-                setTimeout(() => {
-                    el.classList.remove('quantity-flash');
-                }, 400); // 400ms duration
-            }
+            if (el) el.textContent = extrasQuantities[item][extraKey];
         }
 
         function updateCart() {
@@ -1252,7 +1184,7 @@
                     discountElements['pizza'] = document.createElement('div');
                     discountElements['pizza'].textContent = translations[currentLang]['discount-pizza-2'];
                     discountElements['pizza'].style.color = '#ff6b6b';
-                    discountElements['pizza'].classList.add('pulse-discount');
+                    discountElements['pizza'].classList.add('pulse-discount'); // Add the new class
                     cartInfoElement.appendChild(discountElements['pizza']);
                 } else if (pizzaCount >= 3) {
                     discountAmount = PIZZA_DISCOUNT_3;
@@ -1260,7 +1192,7 @@
                     discountElements['pizza'] = document.createElement('div');
                     discountElements['pizza'].textContent = translations[currentLang]['discount-pizza-3'];
                     discountElements['pizza'].style.color = '#ff6b6b';
-                    discountElements['pizza'].classList.add('pulse-discount');
+                    discountElements['pizza'].classList.add('pulse-discount'); // Add the new class
                     cartInfoElement.appendChild(discountElements['pizza']);
                 }
 
@@ -1270,7 +1202,7 @@
                     discountElements['delivery'] = document.createElement('div');
                     discountElements['delivery'].textContent = translations[currentLang]['discount-delivery'];
                     discountElements['delivery'].style.color = '#ff6b6b';
-                    discountElements['delivery'].classList.add('pulse-discount');
+                    discountElements['delivery'].classList.add('pulse-discount'); // Add the new class
                     cartInfoElement.appendChild(discountElements['delivery']);
                 }
 
@@ -1310,13 +1242,9 @@
 
                     const itemDiv = document.createElement('div');
                     itemDiv.classList.add('summary-item');
-                    const imgSrc = menuItem.querySelector('img') ? menuItem.querySelector('img').getAttribute('src') : '';
                     itemDiv.innerHTML = `
-                        <img src="${imgSrc}" alt="${name}">
-                        <div>
-                            <div class="summary-item-title">${order[item]} × ${name}</div>
-                            <div class="summary-item-price">${basePrice} ${currentLang === 'ar' ? 'ليرة' : 'Lira'}</div>
-                        </div>
+                        <div class="summary-item-title">${order[item]} × ${name}</div>
+                        <div class="summary-item-price">${basePrice} ${currentLang === 'ar' ? 'ليرة' : 'Lira'}</div>
                     `;
                     
                     const extrasDiv = document.createElement('div');
@@ -1325,9 +1253,7 @@
 
                     for (const extraKey in extrasQuantities[item]) {
                         if (extrasQuantities[item][extraKey] > 0) {
-                            if (!hasExtras) {
-                                hasExtras = true;
-                            }
+                            hasExtras = true;
                             const extraElement = document.getElementById(`extras-${item}`).querySelector(`[id$="${extraKey}-count"]`).closest('.extra-item');
                             const extraText = extraElement.querySelector('.extra-info').textContent.trim();
                             const extraPrice = parseInt(extraElement.querySelector('.extra-price').getAttribute('data-price')) || 0;
@@ -1439,13 +1365,12 @@
                 return false;
             }
 
-            const customerName = document.getElementById('customer-name').value;
             const customerPhone = document.getElementById('customer-phone').value;
             const orderType = document.querySelector('input[name="order-type"]:checked').value;
             const customerAddress = document.getElementById('customer-address').value;
             const pickupTime = document.getElementById('pickup-time').value;
 
-            if (!customerName || !customerPhone) {
+            if (!customerPhone || customerPhone.length < 10) {
                 showAlert(translations[currentLang]['alert-form-incomplete'], 'error');
                 return false;
             }
@@ -1486,7 +1411,6 @@
             btn.innerHTML = `<span class="loading"></span> ${translations[currentLang]['sending-btn']}`;
             btn.disabled = true;
 
-            const customerName = document.getElementById('customer-name').value;
             const customerPhone = document.getElementById('customer-phone').value;
             const customerNotes = document.getElementById('customer-notes').value;
             const orderType = document.querySelector('input[name="order-type"]:checked').value;
@@ -1495,7 +1419,6 @@
 
             let message = `${translations[currentLang]['wa-message-title']}\n\n`;
             message += `${translations[currentLang]['wa-message-order-type']} ${translations[currentLang][orderType + '-label']}\n`;
-            message += `${translations[currentLang]['wa-message-name']}${customerName}\n`;
             message += `${translations[currentLang]['wa-message-phone']}${customerPhone}\n`;
             
             if (orderType === 'delivery') {
@@ -1609,23 +1532,6 @@
                 if (confirm(translations[currentLang]['alert-clear-cart-confirm'])) {
                     clearCart();
                 }
-            }
-        });
-    
-        // Warn if cart is not empty before leaving
-        window.addEventListener('beforeunload', function (e) {
-            let hasItems = Object.values(order).some(qty => qty > 0);
-            if (!hasItems) {
-                // also check extras
-                for (const item in extrasQuantities) {
-                    for (const k in extrasQuantities[item]) {
-                        if (extrasQuantities[item][k] > 0) hasItems = true;
-                    }
-                }
-            }
-            if (hasItems) {
-                e.preventDefault();
-                e.returnValue = '';
             }
         });
     </script>
