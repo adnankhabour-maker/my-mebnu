@@ -799,6 +799,17 @@
             </div>
         </div>
 
+        <div class="menu-item" data-price="30" data-key="cola-330ml">
+            <img src="images/cola_330ml.jpg" alt="كولا 330مل" />
+            <div class="name-title" data-lang-key="item-cola-330ml-name">كولا 330مل</div>
+            <div class="price">30 ليرة</div>
+            <div class="quantity-controls">
+                <button onclick="decrease('cola-330ml')" aria-label="تقليل الكمية">-</button>
+                <div class="quantity-count" id="cola-330ml-count">0</div>
+                <button onclick="increase('cola-330ml')" aria-label="زيادة الكمية">+</button>
+            </div>
+        </div>
+
         <div class="order-summary-container" id="order-summary">
             <div class="order-summary-title" data-lang-key="order-summary-title">ملخص الطلب</div>
             <div class="order-summary-content" id="order-summary-content">
@@ -868,6 +879,7 @@
             'napolitana-pesto': 0,
             'focaccia': 0,
             'calzone': 0,
+            'cola-330ml': 0,
         };
         const extrasQuantities = {
             'napolitana-margherita': {
@@ -909,6 +921,7 @@
                 'item-pesto-name': 'نابوليتانا بيستو',
                 'item-focaccia-name': 'فوكاتشا 300 جرام',
                 'item-calzone-name': 'كالزوني نابوليتانو',
+                'item-cola-330ml-name': 'كولا 330مل',
                 'extras-title': 'الإضافات',
                 'extra-cola-330': 'كولا 330مل',
                 'extra-cola-1l': 'كولا 1 لتر',
@@ -975,6 +988,7 @@
                 'item-pesto-name': 'Napolitana Pesto',
                 'item-focaccia-name': 'Focaccia 300 gram',
                 'item-calzone-name': 'Calzone Napolitano',
+                'item-cola-330ml-name': 'Cola 330ml',
                 'extras-title': 'Extras',
                 'extra-cola-330': 'Cola 330ml',
                 'extra-cola-1l': 'Cola 1 Liter',
