@@ -810,6 +810,17 @@
             </div>
         </div>
 
+        <div class="menu-item" data-price="25" data-key="ranch-sauce">
+            <img src="images/runch-sos.jpg" alt="صوص رانش" />
+            <div class="name-title" data-lang-key="item-ranch-sauce-name">صوص رانش</div>
+            <div class="price">25 ليرة</div>
+            <div class="quantity-controls">
+                <button onclick="decrease('ranch-sauce')" aria-label="تقليل الكمية">-</button>
+                <div class="quantity-count" id="ranch-sauce-count">0</div>
+                <button onclick="increase('ranch-sauce')" aria-label="زيادة الكمية">+</button>
+            </div>
+        </div>
+
         <div class="order-summary-container" id="order-summary">
             <div class="order-summary-title" data-lang-key="order-summary-title">ملخص الطلب</div>
             <div class="order-summary-content" id="order-summary-content">
@@ -880,6 +891,7 @@
             'focaccia': 0,
             'calzone': 0,
             'cola-330ml': 0,
+            'ranch-sauce': 0,
         };
         const extrasQuantities = {
             'napolitana-margherita': {
@@ -922,6 +934,7 @@
                 'item-focaccia-name': 'فوكاتشا 300 جرام',
                 'item-calzone-name': 'كالزوني نابوليتانو',
                 'item-cola-330ml-name': 'كولا 330مل',
+                'item-ranch-sauce-name': 'صوص رانش',
                 'extras-title': 'الإضافات',
                 'extra-cola-330': 'كولا 330مل',
                 'extra-cola-1l': 'كولا 1 لتر',
@@ -989,6 +1002,7 @@
                 'item-focaccia-name': 'Focaccia 300 gram',
                 'item-calzone-name': 'Calzone Napolitano',
                 'item-cola-330ml-name': 'Cola 330ml',
+                'item-ranch-sauce-name': 'Ranch Sauce',
                 'extras-title': 'Extras',
                 'extra-cola-330': 'Cola 330ml',
                 'extra-cola-1l': 'Cola 1 Liter',
