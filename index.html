@@ -757,6 +757,48 @@
             </div>
         </div>
 
+        <div class="menu-item" data-price="150" data-key="calzone">
+            <img src="images/CALZONE-NAPOLITANO2_11zon.webp" alt="كالزوني نابوليتانو" />
+            <div class="name-title" data-lang-key="item-calzone-name">كالزوني نابوليتانو</div>
+            <div class="price">150 ليرة</div>
+            <div class="quantity-controls">
+                <button onclick="decrease('calzone')" aria-label="تقليل الكمية">-</button>
+                <div class="quantity-count" id="calzone-count">0</div>
+                <button onclick="increase('calzone')" aria-label="زيادة الكمية">+</button>
+            </div>
+            <div class="extras-container" id="extras-calzone">
+                <div class="extras-title" data-lang-key="extras-title">الإضافات</div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-cola-330">
+                            كولا 330مل
+                            <img src="images/cola_330ml.png" alt="كولا 330مل" />
+                        </div>
+                        <span class="extra-price" data-price="30">30 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('calzone', 'cola-330')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="calzone-cola-330-count">0</span>
+                        <button onclick="increaseExtra('calzone', 'cola-330')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-cola-1l">
+                            كولا 1 لتر
+                            <img src="images/kola_1l.png" alt="كولا 1 لتر" />
+                        </div>
+                        <span class="extra-price" data-price="45">45 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('calzone', 'cola-1l')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="calzone-cola-1l-count">0</span>
+                        <button onclick="increaseExtra('calzone', 'cola-1l')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="order-summary-container" id="order-summary">
             <div class="order-summary-title" data-lang-key="order-summary-title">ملخص الطلب</div>
             <div class="order-summary-content" id="order-summary-content">
@@ -825,6 +867,7 @@
             'napolitana-margherita': 0,
             'napolitana-pesto': 0,
             'focaccia': 0,
+            'calzone': 0,
         };
         const extrasQuantities = {
             'napolitana-margherita': {
@@ -842,6 +885,10 @@
                 'extra-cheese': 0,
                 'olives': 0,
                 'sauce': 0
+            },
+            'calzone': {
+                'cola-330': 0,
+                'cola-1l': 0
             }
         };
         // Extra item limits
@@ -861,6 +908,7 @@
                 'item-margherita-name': 'نابوليتانا مارغريتا',
                 'item-pesto-name': 'نابوليتانا بيستو',
                 'item-focaccia-name': 'فوكاتشا 300 جرام',
+                'item-calzone-name': 'كالزوني نابوليتانو',
                 'extras-title': 'الإضافات',
                 'extra-cola-330': 'كولا 330مل',
                 'extra-cola-1l': 'كولا 1 لتر',
@@ -926,6 +974,7 @@
                 'item-margherita-name': 'Napolitana Margherita',
                 'item-pesto-name': 'Napolitana Pesto',
                 'item-focaccia-name': 'Focaccia 300 gram',
+                'item-calzone-name': 'Calzone Napolitano',
                 'extras-title': 'Extras',
                 'extra-cola-330': 'Cola 330ml',
                 'extra-cola-1l': 'Cola 1 Liter',
