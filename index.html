@@ -452,6 +452,12 @@
             background-color: #666;
             cursor: not-allowed;
         }
+        .btn.btn-danger {
+            background-color: #ff4444;
+        }
+        .btn.btn-danger:hover {
+            background-color: #e03b3b;
+        }
         /* Loading animation */
         .loading {
             display: inline-block;
@@ -563,11 +569,11 @@
             <div class="size-options">
                 <label class="size-option">
                     <input type="radio" name="margherita-size" value="regular" checked>
-                    <span>عادي - 180 ليرة</span>
+                    <span data-lang-key="size-regular">عادي - 180 ليرة</span>
                 </label>
                 <label class="size-option">
                     <input type="radio" name="margherita-size" value="large">
-                    <span>كبير - 220 ليرة</span>
+                    <span data-lang-key="size-large">كبير - 220 ليرة</span>
                 </label>
             </div>
             <div class="quantity-controls">
@@ -605,6 +611,20 @@
                         <button onclick="increaseExtra('napolitana-margherita', 'cola-1l')" aria-label="زيادة كمية الإضافة">+</button>
                     </div>
                 </div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-ranch-sauce">
+                            صوص رانش
+                            <img src="images/runch-sos-Recovered.jpg" alt="صوص رانش" />
+                        </div>
+                        <span class="extra-price" data-price="10">10 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('napolitana-margherita', 'ranch-sauce')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="napolitana-margherita-ranch-sauce-count">0</span>
+                        <button onclick="increaseExtra('napolitana-margherita', 'ranch-sauce')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -614,11 +634,11 @@
             <div class="size-options">
                 <label class="size-option">
                     <input type="radio" name="pesto-size" value="regular" checked>
-                    <span>عادي - 180 ليرة</span>
+                    <span data-lang-key="size-regular">عادي - 180 ليرة</span>
                 </label>
                 <label class="size-option">
                     <input type="radio" name="pesto-size" value="large">
-                    <span>كبير - 220 ليرة</span>
+                    <span data-lang-key="size-large">كبير - 220 ليرة</span>
                 </label>
             </div>
             <div class="quantity-controls">
@@ -668,6 +688,20 @@
                         <button onclick="decreaseExtra('napolitana-pesto', 'mushroom')" aria-label="تقليل كمية الإضافة">-</button>
                         <span class="extra-quantity-count" id="napolitana-pesto-mushroom-count">0</span>
                         <button onclick="increaseExtra('napolitana-pesto', 'mushroom')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-ranch-sauce">
+                            صوص رانش
+                            <img src="images/runch-sos-Recovered.jpg" alt="صوص رانش" />
+                        </div>
+                        <span class="extra-price" data-price="10">10 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('napolitana-pesto', 'ranch-sauce')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="napolitana-pesto-ranch-sauce-count">0</span>
+                        <button onclick="increaseExtra('napolitana-pesto', 'ranch-sauce')" aria-label="زيادة كمية الإضافة">+</button>
                     </div>
                 </div>
             </div>
@@ -796,6 +830,20 @@
                         <button onclick="increaseExtra('calzone', 'cola-1l')" aria-label="زيادة كمية الإضافة">+</button>
                     </div>
                 </div>
+                <div class="extra-item">
+                    <div class="extra-content">
+                        <div class="extra-info" data-lang-key="extra-ranch-sauce">
+                            صوص رانش
+                            <img src="images/runch-sos-Recovered.jpg" alt="صوص رانش" />
+                        </div>
+                        <span class="extra-price" data-price="10">10 ليرة</span>
+                    </div>
+                    <div class="extra-controls">
+                        <button onclick="decreaseExtra('calzone', 'ranch-sauce')" aria-label="تقليل كمية الإضافة">-</button>
+                        <span class="extra-quantity-count" id="calzone-ranch-sauce-count">0</span>
+                        <button onclick="increaseExtra('calzone', 'ranch-sauce')" aria-label="زيادة كمية الإضافة">+</button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -810,10 +858,10 @@
             </div>
         </div>
 
-        <div class="menu-item" data-price="25" data-key="ranch-sauce">
-            <img src="images/runch-sos.jpg" alt="صوص رانش" />
+        <div class="menu-item" data-price="10" data-key="ranch-sauce">
+            <img src="images/runch-sos-Recovered.jpg" alt="صوص رانش" />
             <div class="name-title" data-lang-key="item-ranch-sauce-name">صوص رانش</div>
-            <div class="price">25 ليرة</div>
+            <div class="price">10 ليرة</div>
             <div class="quantity-controls">
                 <button onclick="decrease('ranch-sauce')" aria-label="تقليل الكمية">-</button>
                 <div class="quantity-count" id="ranch-sauce-count">0</div>
@@ -827,6 +875,7 @@
                 </div>
             <div id="summary-discounts" class="summary-discounts"></div>
             <div id="summary-total" class="summary-total"></div>
+            <button class="btn btn-danger" data-lang-key="clear-cart-btn" onclick="if (confirm(translations[currentLang]['alert-clear-cart-confirm'])) { clearCart(); }" style="margin-top: 15px; width: 100%;">إفراغ السلة</button>
         </div>
         
         <form class="order-form" autocomplete="on">
@@ -896,12 +945,14 @@
         const extrasQuantities = {
             'napolitana-margherita': {
                 'cola-330': 0,
-                'cola-1l': 0
+                'cola-1l': 0,
+                'ranch-sauce': 0
             },
             'napolitana-pesto': {
                 'cola-330': 0,
                 'cola-1l': 0,
-                'mushroom': 0
+                'mushroom': 0,
+                'ranch-sauce': 0
             },
             'focaccia': {
                 'cola-330': 0,
@@ -912,7 +963,8 @@
             },
             'calzone': {
                 'cola-330': 0,
-                'cola-1l': 0
+                'cola-1l': 0,
+                'ranch-sauce': 0
             }
         };
         // Extra item limits
@@ -923,6 +975,7 @@
             'extra-cheese': 1,
             'olives': 1,
             'sauce': 1,
+            'ranch-sauce': 1,
         };
         const DELIVERY_FEE = 30;
         const PIZZA_DISCOUNT_2 = 40;
@@ -942,7 +995,10 @@
                 'extra-cheese': 'جبنة إضافية',
                 'extra-olives': 'زيتون',
                 'extra-sauce': 'صوص',
+                'extra-ranch-sauce': 'صوص رانش',
                 'extra-large-size': 'حجم كبير',
+                'size-regular': 'عادي - 150 ليرة + ضريبة',
+                'size-large': 'كبير - 180 ليرة + ضريبة',
                 'send-order-btn': 'إرسال الطلب عبر واتساب',
                 'pickup-label': 'استلام من المطعم',
                 'delivery-label': 'التوصيل للمنزل',
@@ -965,6 +1021,7 @@
                 'alert-address-incomplete': 'يرجى إدخال العنوان للتوصيل.',
                 'alert-time-incomplete': 'يرجى اختيار وقت الاستلام.',
                 'alert-clear-cart-confirm': 'هل تريد مسح السلة بعد إرسال الطلب؟',
+                'clear-cart-btn': 'إفراغ السلة',
                 'wa-message-title': '🍕 *طلب جديد من بيتزاريا*',
                 'wa-message-order-type': '*نوع الطلب:* ',
                 'wa-message-pickup': 'استلام من المطعم',
@@ -1010,7 +1067,10 @@
                 'extra-cheese': 'Extra Cheese',
                 'extra-olives': 'Olives',
                 'extra-sauce': 'Sauce',
+                'extra-ranch-sauce': 'Ranch Sauce',
                 'extra-large-size': 'Large Size',
+                'size-regular': 'Regular - 150 Lira + VAT',
+                'size-large': 'Large - 180 Lira + VAT',
                 'send-order-btn': 'Send Order via WhatsApp',
                 'pickup-label': 'Pickup from restaurant',
                 'delivery-label': 'Home Delivery',
@@ -1033,6 +1093,7 @@
                 'alert-address-incomplete': 'Please enter the address for delivery.',
                 'alert-time-incomplete': 'Please select a pickup time.',
                 'alert-clear-cart-confirm': 'Do you want to clear the cart after sending the order?',
+                'clear-cart-btn': 'Clear Cart',
                 'wa-message-title': '🍕 *New Order from Pizzaria*',
                 'wa-message-order-type': '*Order Type:* ',
                 'wa-message-pickup': 'Pickup from restaurant',
@@ -1076,6 +1137,13 @@
             updateLanguage();
             toggleOrderFields();
             updateOrderSummary();
+            // Recalculate when size option changes
+            document.querySelectorAll('.menu-item .size-options input[type="radio"]').forEach(r => {
+                r.addEventListener('change', () => {
+                    updateCart();
+                    updateOrderSummary();
+                });
+            });
         });
 
         function toggleLanguage() {
@@ -1157,6 +1225,23 @@
             }
         }
 
+        function getSelectedSizeInfo(itemKey) {
+            // Returns { price: number, label: string } for items with size options; otherwise null
+            const menuItem = document.querySelector(`.menu-item[data-key="${itemKey}"]`);
+            if (!menuItem) return null;
+            const sizeContainer = menuItem.querySelector('.size-options');
+            if (!sizeContainer) return null;
+            const checked = sizeContainer.querySelector('input[type="radio"]:checked');
+            if (!checked) return null;
+            const labelEl = checked.closest('label');
+            const text = labelEl && labelEl.querySelector('span') ? labelEl.querySelector('span').textContent.trim() : '';
+            // Expect text like: "عادي - 150 ليرة + ضريبة" or "كبير - 180 ليرة + ضريبة" or "Regular - 150 Lira + VAT" or "Large - 180 Lira + VAT"
+            const priceMatch = text.match(/(\d+)\s*ليرة|(\d+)\s*Lira/);
+            const price = priceMatch ? parseInt(priceMatch[1] || priceMatch[2]) : null;
+            const namePart = text.split('-')[0].trim();
+            return (price != null) ? { price, label: namePart } : null;
+        }
+
         function updateCount(item) {
             const el = document.getElementById(item + '-count');
             if (el) el.textContent = order[item];
@@ -1224,8 +1309,11 @@
                 if (order[item] > 0) {
                     totalItems += order[item];
                     const menuItem = document.querySelector(`.menu-item[data-key="${item}"]`);
-                    const basePrice = parseInt(menuItem.getAttribute('data-price')) || 0;
-                    totalPrice += order[item] * basePrice;
+                    const sizeInfo = getSelectedSizeInfo(item);
+                    const basePrice = sizeInfo ? sizeInfo.price : (parseInt(menuItem.getAttribute('data-price')) || 0);
+                    const vatAmount = sizeInfo ? Math.round(basePrice * 0.2) : 0; // 20% VAT
+                    const totalWithVat = basePrice + vatAmount;
+                    totalPrice += order[item] * totalWithVat;
                 }
             }
 
@@ -1315,15 +1403,18 @@
                     hasOrder = true;
                     const menuItem = document.querySelector(`.menu-item[data-key="${item}"]`);
                     const name = menuItem.querySelector('.name-title').textContent.trim();
-                    const basePrice = parseInt(menuItem.getAttribute('data-price')) || 0;
-                    const itemTotal = order[item] * basePrice;
+                    const sizeInfo = getSelectedSizeInfo(item);
+                    const basePrice = sizeInfo ? sizeInfo.price : (parseInt(menuItem.getAttribute('data-price')) || 0);
+                    const vatAmount = sizeInfo ? Math.round(basePrice * 0.2) : 0; // 20% VAT
+                    const totalWithVat = basePrice + vatAmount;
+                    const itemTotal = order[item] * totalWithVat;
                     subtotal += itemTotal;
 
                     const itemDiv = document.createElement('div');
                     itemDiv.classList.add('summary-item');
                     itemDiv.innerHTML = `
-                        <div class="summary-item-title">${order[item]} × ${name}</div>
-                        <div class="summary-item-price">${basePrice} ${currentLang === 'ar' ? 'ليرة' : 'Lira'}</div>
+                        <div class="summary-item-title">${order[item]} × ${name}${sizeInfo ? ' - ' + sizeInfo.label : ''}</div>
+                        <div class="summary-item-price">${basePrice} ${currentLang === 'ar' ? 'ليرة' : 'Lira'}${sizeInfo ? ` + ${vatAmount} ${currentLang === 'ar' ? 'ضريبة' : 'VAT'} = ${totalWithVat} ${currentLang === 'ar' ? 'ليرة' : 'Lira'}` : ''}</div>
                     `;
                     
                     const extrasDiv = document.createElement('div');
@@ -1549,10 +1640,18 @@
                     hasOrder = true;
                     const menuItem = document.querySelector(`.menu-item[data-key="${item}"]`);
                     const name = menuItem ? menuItem.querySelector('.name-title').textContent.trim() : item;
-                    const basePrice = parseInt(menuItem.getAttribute('data-price')) || 0;
-                    const itemTotal = order[item] * basePrice;
-                    message += translations[currentLang]['wa-message-item-details'].replace('{quantity}', order[item]).replace('{name}', name) + '\n';
-                    message += translations[currentLang]['wa-message-item-price'].replace('{price}', basePrice).replace('{quantity}', order[item]).replace('{total}', itemTotal) + '\n';
+                    const sizeInfo = getSelectedSizeInfo(item);
+                    const basePrice = sizeInfo ? sizeInfo.price : (parseInt(menuItem.getAttribute('data-price')) || 0);
+                    const vatAmount = sizeInfo ? Math.round(basePrice * 0.2) : 0; // 20% VAT
+                    const totalWithVat = basePrice + vatAmount;
+                    const itemTotal = order[item] * totalWithVat;
+                    const nameWithSize = sizeInfo ? `${name} - ${sizeInfo.label}` : name;
+                    message += translations[currentLang]['wa-message-item-details'].replace('{quantity}', order[item]).replace('{name}', nameWithSize) + '\n';
+                    if (sizeInfo) {
+                        message += `  السعر الأساسي: ${basePrice} ${currentLang === 'ar' ? 'ليرة' : 'Lira'} + ${vatAmount} ${currentLang === 'ar' ? 'ضريبة' : 'VAT'} = ${totalWithVat} ${currentLang === 'ar' ? 'ليرة' : 'Lira'} × ${order[item]} = ${itemTotal} ${currentLang === 'ar' ? 'ليرة' : 'Lira'}\n`;
+                    } else {
+                        message += translations[currentLang]['wa-message-item-price'].replace('{price}', basePrice).replace('{quantity}', order[item]).replace('{total}', itemTotal) + '\n';
+                    }
                     total += itemTotal;
 
                     let hasExtras = false;
